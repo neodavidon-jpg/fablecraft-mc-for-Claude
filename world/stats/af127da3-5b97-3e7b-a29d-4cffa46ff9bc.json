@@ -1,0 +1,50 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:dirt": 23,
+      "minecraft:netherite_spear": 1,
+      "minecraft:poppy": 10,
+      "minecraft:gunpowder": 21,
+      "minecraft:iron_ingot": 49
+    },
+    "minecraft:dropped": {
+      "minecraft:iron_ingot": 15,
+      "minecraft:gunpowder": 10,
+      "minecraft:dirt": 23
+    },
+    "minecraft:mined": {
+      "minecraft:short_grass": 5
+    },
+    "minecraft:custom": {
+      "minecraft:time_since_rest": 20878,
+      "minecraft:walk_one_cm": 50514,
+      "minecraft:leave_game": 1,
+      "minecraft:mob_kills": 24,
+      "minecraft:damage_taken": 175,
+      "minecraft:damage_dealt": 15428,
+      "minecraft:play_time": 20878,
+      "minecraft:jump": 183,
+      "minecraft:time_since_death": 20878,
+      "minecraft:drop": 7,
+      "minecraft:sprint_one_cm": 27476,
+      "minecraft:fall_one_cm": 1758,
+      "minecraft:total_world_time": 20878,
+      "minecraft:fly_one_cm": 31626,
+      "minecraft:crouch_one_cm": 11016,
+      "minecraft:sneak_time": 4647,
+      "minecraft:player_kills": 1
+    },
+    "minecraft:killed": {
+      "minecraft:creeper": 10,
+      "minecraft:iron_golem": 14
+    },
+    "minecraft:used": {
+      "minecraft:iron_golem_spawn_egg": 20,
+      "minecraft:splash_potion": 8,
+      "minecraft:netherite_spear": 42,
+      "minecraft:creeper_spawn_egg": 23,
+      "minecraft:mace": 32
+    }
+  },
+  "DataVersion": 4671
+}

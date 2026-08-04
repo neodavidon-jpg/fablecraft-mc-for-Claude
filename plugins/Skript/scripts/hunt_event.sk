@@ -1,0 +1,287 @@
+﻿# === ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ ===
+variables:
+    {hunt::event_active} = true
+    {hunt::state} = "none"
+    {hunt::timer} = 0
+    {hunt::prefix} = "&8[&e&lHUNT&8] &r"
+
+# === ВКЛЮЧЕНИЕ / ВЫКЛЮЧЕНИЕ ЭВЕНТА (ТОЛЬКО ДЛЯ OP) ===
+command /hunt_off:
+    permission: op
+    permission message: &cУ вас нет прав для этой команды.
+    trigger:
+        set {hunt::event_active} to false
+        set {hunt::state} to "none"
+        execute console command "bossbar remove minecraft:hunt_bar"
+        send "%{hunt::prefix}%&cЭвент полностью выключен." to player
+
+command /hunt_on:
+    permission: op
+    permission message: &cУ вас нет прав для этой команды.
+    trigger:
+        set {hunt::event_active} to true
+        send "%{hunt::prefix}%&aЭвент включен и готов к работе." to player
+
+# === НАЧАЛО НАСТРОЙКИ ===
+command /start_hunt:
+    permission: op
+    trigger:
+        if {hunt::event_active} is false:
+            send "%{hunt::prefix}%&cЭвент выключен администратором." to player
+            stop
+        set {hunt::state} to "setup"
+        delete {hunt::survivors::*}
+        delete {hunt::hunters::*}
+        broadcast ""
+        broadcast "&e&l| &e&lПОДГОТОВКА К ОХОТЕ"
+        broadcast "&e&l| &fАдминистратор начал настройку эвента!"
+        broadcast "&e&l| &fВыберите &a&nвыжившего&f: &7/choose_survivor <ник>"
+        broadcast ""
+
+# === ВЫБОР ВЫЖИВШИХ ===
+command /choose_survivor <player>:
+    permission: op
+    trigger:
+        if {hunt::state} is not "setup":
+            send "%{hunt::prefix}%&cСейчас не идет настройка! Напишите /start_hunt." to player
+            stop
+        if {hunt::survivors::*} contains arg-1:
+            send "%{hunt::prefix}%&cИгрок уже в списке выживших." to player
+            stop
+        add arg-1 to {hunt::survivors::*}
+        broadcast "%{hunt::prefix}%&a%arg-1% &fтеперь &aВыживший&f!"
+        send "%{hunt::prefix}%&fТеперь выберите &c&nохотников&f: &7/choose_hunter <ник>" to player
+
+# === ВЫБОР ОХОТНИКОВ ===
+command /choose_hunter <player>:
+    permission: op
+    trigger:
+        if {hunt::state} is not "setup":
+            send "%{hunt::prefix}%&cСейчас не идет настройка!" to player
+            stop
+        if {hunt::hunters::*} contains arg-1:
+            send "%{hunt::prefix}%&cИгрок уже в списке охотников." to player
+            stop
+        add arg-1 to {hunt::hunters::*}
+        broadcast "%{hunt::prefix}%&c%arg-1% &fтеперь &cОхотник&f!"
+        send "%{hunt::prefix}%&fДобавьте еще или начните игру: &7/hunt_event_start" to player
+
+# === УДАЛЕНИЕ ВЫЖИВШЕГО ===
+command /hunt_survival_remove <player>:
+    permission: op
+    trigger:
+        if {hunt::state} is not "setup":
+            send "%{hunt::prefix}%&cУдаление доступно только при настройке!" to player
+            stop
+        if {hunt::survivors::*} contains arg-1:
+            remove arg-1 from {hunt::survivors::*}
+            send "%{hunt::prefix}%&a%arg-1% &fудален из выживших." to player
+        else:
+            send "%{hunt::prefix}%&cИгрок не выживший." to player
+
+# === УДАЛЕНИЕ ОХОТНИКА ===
+command /hunt_hunters_remove <player>:
+    permission: op
+    trigger:
+        if {hunt::state} is not "setup":
+            send "%{hunt::prefix}%&cУдаление доступно только при настройке!" to player
+            stop
+        if {hunt::hunters::*} contains arg-1:
+            remove arg-1 from {hunt::hunters::*}
+            send "%{hunt::prefix}%&c%arg-1% &fудален из охотников." to player
+        else:
+            send "%{hunt::prefix}%&cИгрок не охотник." to player
+
+# === ЗАПУСК ИГРЫ ===
+command /hunt_event_start:
+    permission: op
+    trigger:
+        if {hunt::state} is not "setup":
+            send "%{hunt::prefix}%&cЭвент не в режиме настройки!" to player
+            stop
+        if size of {hunt::survivors::*} is 0:
+            send "%{hunt::prefix}%&cСписок выживших пуст!" to player
+            stop
+        if size of {hunt::hunters::*} is 0:
+            send "%{hunt::prefix}%&cСписок охотников пуст!" to player
+            stop
+
+        set {hunt::state} to "running"
+        set {hunt::timer} to 0
+
+        broadcast ""
+        broadcast "&e&l| &e&lОХОТА НАЧАЛАСЬ!"
+        broadcast "&e&l| &f"
+        broadcast "&e&l| &a&lВЫЖИВШИЕ: &f%{hunt::survivors::*}%"
+        broadcast "&e&l| &c&lОХОТНИКИ: &f%{hunt::hunters::*}%"
+        broadcast "&e&l| &f"
+        broadcast "&e&l| &eУдачи всем участникам!"
+        broadcast ""
+
+        send title "&e&lОХОТА НАЧАЛАСЬ" with subtitle "&eУдачи!" to all players for 3 seconds
+
+        execute console command "bossbar add minecraft:hunt_bar ""&eВРЕМЯ: &f00:00"""
+        execute console command "bossbar set minecraft:hunt_bar color gold"
+        execute console command "bossbar set minecraft:hunt_bar style notched_10"
+        execute console command "bossbar set minecraft:hunt_bar max 1"
+        execute console command "bossbar set minecraft:hunt_bar value 1"
+        execute console command "bossbar set minecraft:hunt_bar players @a"
+
+# === ЗАВЕРШЕНИЕ ЭВЕНТА ===
+command /hunt_end:
+    permission: op
+    trigger:
+        if {hunt::state} is "none":
+            send "%{hunt::prefix}%&cОхота не запущена." to player
+            stop
+        set {hunt::state} to "none"
+        execute console command "bossbar remove minecraft:hunt_bar"
+        broadcast "%{hunt::prefix}%&cОхота была завершена администратором!"
+
+# === ЛОГИКА ТАЙМЕРА ===
+every 1 second:
+    if {hunt::state} is "running":
+        add 1 to {hunt::timer}
+        set {_minutes} to floor({hunt::timer} / 60)
+        set {_seconds} to mod({hunt::timer}, 60)
+        set {_minText} to "%{_minutes}%" if {_minutes} >= 10 else "0%{_minutes}%"
+        set {_secText} to "%{_seconds}%" if {_seconds} >= 10 else "0%{_seconds}%"
+        execute console command "bossbar set minecraft:hunt_bar name ""&eВРЕМЯ: &f%{_minText}%:%{_secText}%"""
+
+# === ЛОГИКА СМЕРТИ ===
+on death of player:
+    if {hunt::state} is "running":
+        if {hunt::survivors::*} contains victim:
+            remove victim from {hunt::survivors::*}
+            broadcast "%{hunt::prefix}%&a%victim% &cпогиб! &fОсталось выживших: &a%size of {hunt::survivors::*}%"
+            
+            if size of {hunt::survivors::*} <= 0:
+                set {hunt::state} to "none"
+                execute console command "bossbar remove minecraft:hunt_bar"
+                broadcast ""
+                broadcast "&e&l| &c&lВЫЖИВШИЕ ПОВЕРЖЕНЫ!"
+                broadcast "&e&l| &fОхотники одержали победу."
+                broadcast ""
+                send title "&e&lВЫЖИВШИЕ УМЕРЛИ" with subtitle "&fОхотники победили!" to all players for 5 seconds
+
+# ====================================================
+# === НОВЫЙ КОД: СИСТЕМА VANISH (НЕВИДИМОСТЬ) ===
+# ====================================================
+
+on load:
+    # Создаем ванильную команду для отключения коллизии, если её еще нет на сервере
+    execute console command "team add vanish_team"
+    execute console command "team modify vanish_team collisionRule never"
+    execute console command "team modify vanish_team nametagVisibility never"
+
+command /vanish:
+    aliases: /v
+    permission: op
+    permission message: &cУ вас нет прав для использования этой команды.
+    trigger:
+        if {vanish::cooldown::%player's uuid%} is set:
+            set {_waited} to difference between {vanish::cooldown::%player's uuid%} and now
+            if {_waited} is less than 1 second:
+                send "&cПожалуйста, подождите перед повторным использованием этой команды." to player
+                stop
+        set {vanish::cooldown::%player's uuid%} to now
+        if {vanish::%player's uuid%} is not set:
+            set {vanish::%player's uuid%} to true
+            # Прячем игрока, его броню и предметы в руках от всех остальных (на уровне пакетов)
+            hide player from all players
+            # Добавляем в scoreboard-команду без коллизии
+            execute console command "team join vanish_team %player%"
+            send "&aРежим Vanish включен. Вы полностью невидимы, неосязаемы и вас нельзя ударить." to player
+        else:
+            delete {vanish::%player's uuid%}
+            # Возвращаем видимость
+            reveal player to all players
+            # Убираем из команды (возвращаем коллизию)
+            execute console command "team leave %player%"
+            send "&cРежим Vanish выключен. Вы снова видимы." to player
+
+# === ЗАЩИТА ОТ УРОНА И ВЗАИМОДЕЙСТВИЙ В VANISH ===
+on damage:
+    if {vanish::%victim's uuid%} is set:
+        cancel event # Полностью отменяет любой урон и невозможность ударить игрока
+
+on target:
+    if {vanish::%target's uuid%} is set:
+        cancel event # Мобы не будут даже пытаться смотреть на игрока
+
+# === ПОДДЕРЖАНИЕ VANISH ПРИ ПЕРЕЗАХОДЕ ИГРОКОВ ===
+on join:
+    # Если игрок был в ванише до выхода, возвращаем его обратно
+    if {vanish::%player's uuid%} is set:
+        hide player from all players
+        execute console command "team join vanish_team %player%"
+    
+    # Если зашел новый игрок, мы должны спрятать от него всех, кто СЕЙЧАС в ванише
+    loop all players:
+        if {vanish::%loop-player's uuid%} is set:
+            hide loop-player from player
+
+# === БЕСШУМНЫЕ ДЕЙСТВИЯ В VANISH (БЕЗ ЗВУКОВ) ===
+
+# Запрет подбора предметов (как просили)
+on pick up:
+    if {vanish::%player's uuid%} is set:
+        cancel event
+
+# Разрешаем выбрасывать предметы, но глушим звук
+on drop:
+    if {vanish::%player's uuid%} is set:
+        execute console command "stopsound @a[x=%x-coordinate of player%,y=%y-coordinate of player%,z=%z-coordinate of player%,distance=..50] block"
+        execute console command "stopsound %player% block"
+
+# Разрешаем ломать blocks, но полностью глушим звук ломания для всех
+on break:
+    if {vanish::%player's uuid%} is set:
+        execute console command "stopsound @a[x=%x-coordinate of player%,y=%y-coordinate of player%,z=%z-coordinate of player%,distance=..50] block"
+        execute console command "stopsound %player% block"
+
+# Разрешаем строить (ставить блоки), но полностью глушим звук установки для всех
+on place:
+    if {vanish::%player's uuid%} is set:
+        execute console command "stopsound @a[x=%x-coordinate of player%,y=%y-coordinate of player%,z=%z-coordinate of player%,distance=..50] block"
+        execute console command "stopsound %player% block"
+
+# Разрешаем открывать сундуки/бочки/шалкеры (через бесшумный GUI) и двери/механизмы (глуша их звук)
+on right click:
+    if {vanish::%player's uuid%} is set:
+        set {_type} to "%event-block%"
+        if {_type} contains "chest" or "barrel" or "shulker box":
+            if {_type} contains "ender chest":
+                cancel event
+                open player's ender chest to player
+                execute console command "stopsound %player% block"
+            else:
+                cancel event
+                open inventory of event-block to player
+                execute console command "stopsound %player% block"
+        else:
+            # Для дверей, люков, кнопок и рычагов — даем открыть/активировать, но мгновенно глушим звук для всех
+            execute console command "stopsound @a[x=%x-coordinate of player%,y=%y-coordinate of player%,z=%z-coordinate of player%,distance=..50] block"
+            execute console command "stopsound %player% block"
+
+# Глушим звук левого клика по блокам (удары без ломания)
+on left click:
+    if {vanish::%player's uuid%} is set:
+        execute console command "stopsound @a[x=%x-coordinate of player%,y=%y-coordinate of player%,z=%z-coordinate of player%,distance=..50] block"
+        execute console command "stopsound %player% block"
+
+# === БЛОКИРОВКА ИСПОЛЬЗОВАНИЯ КОМАНД НА ИГРОКАХ В VANISH ===
+on command:
+    if sender is not op:
+        # Проверяем аргументы команды на наличие имени игрока в ванише
+        loop all players:
+            if {vanish::%loop-player's uuid%} is set:
+                set {_cmd} to full command
+                set {_args::*} to {_cmd} split at " "
+                loop {_args::*}:
+                    if loop-value-2 is loop-player's name:
+                        cancel event
+                        send "&cИгрок не найден" to sender
+                        stop
+
+

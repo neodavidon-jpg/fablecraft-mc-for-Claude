@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 26.163.229.89
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1785764604799
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1785766959224
+  login: 1785766971987
+money: '0'
+last-account-name: justatour
+lastlocation:
+  world: b6c8abb5-bacf-44a2-a3c2-01e5efe9c90a
+  world-name: world
+  x: -57.81443702186575
+  y: 83.29586842637677
+  z: 171.57227568836592
+  yaw: -160.6910400390625
+  pitch: 83.76947784423828
+logoutlocation:
+  world: b6c8abb5-bacf-44a2-a3c2-01e5efe9c90a
+  world-name: world
+  x: 23.69999998807907
+  y: 85.11282785234584
+  z: -128.30000001192093
+  yaw: -175.61260986328125
+  pitch: -56.93035125732422

@@ -1,0 +1,45 @@
+kits:
+  eternal_lunar:
+    delay: 1
+    items:
+    - slot:0 netherite_sword 1 fire_aspect:2 mending:1 sharpness:5 unbreaking:3
+    - slot:1 netherite_pickaxe 1 efficiency:5 mending:1 unbreaking:3
+    - slot:2 respawn_anchor 64
+    - slot:3 glowstone 64
+    - slot:4 obsidian 64
+    - slot:5 end_crystal 64
+    - slot:6 ender_pearl 16
+    - slot:7 golden_apple 64
+    - slot:8 netherite_spear 1 fire_aspect:2 mending:1 sharpness:5 unbreaking:3
+    - slot:9 totem_of_undying 1
+    - slot:10 totem_of_undying 1
+    - slot:11 totem_of_undying 1
+    - slot:12 totem_of_undying 1
+    - slot:13 golden_carrot 64
+    - slot:14 wind_charge 64
+    - slot:15 respawn_anchor 64
+    - slot:16 end_crystal 64
+    - slot:17 end_crystal 64
+    - slot:18 totem_of_undying 1
+    - slot:19 totem_of_undying 1
+    - slot:20 totem_of_undying 1
+    - slot:21 totem_of_undying 1
+    - slot:22 wind_charge 64
+    - slot:23 wind_charge 64
+    - slot:24 obsidian 64
+    - slot:25 long_strength_splash_potion 1
+    - slot:26 long_strength_splash_potion 1
+    - slot:27 totem_of_undying 1
+    - slot:28 totem_of_undying 1
+    - slot:29 totem_of_undying 1
+    - slot:30 totem_of_undying 1
+    - slot:31 wind_charge 64
+    - slot:32 wind_charge 64
+    - slot:33 mace 1 fire_aspect:2 mending:1 unbreaking:3
+    - slot:34 long_swiftness_splash_potion 1
+    - slot:35 long_swiftness_splash_potion 1
+    - slot:36 netherite_boots 1 mending:1 soul_speed:1 unbreaking:3
+    - slot:37 netherite_leggings 1 blast_protection:4 mending:1 swift_sneak:3 unbreaking:3
+    - slot:38 netherite_chestplate 1 mending:1 protection:4 unbreaking:3
+    - slot:39 netherite_helmet 1 aqua_affinity:1 mending:1 protection:4 unbreaking:3
+    - slot:40 totem_of_undying 1

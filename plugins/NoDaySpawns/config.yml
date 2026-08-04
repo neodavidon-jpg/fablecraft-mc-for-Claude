@@ -1,0 +1,49 @@
+# NoDaySpawns Configuration
+
+# Global enable/disable switch
+enabled: true
+
+# Enable debug logging to console when a mob spawn is blocked
+debug: false
+
+worlds:
+  # Environments where mob spawns should be blocked.
+  # NORMAL is the Overworld. NETHER and THE_END are excluded by default.
+  environments:
+    - NORMAL
+  # List of world names to completely ignore
+  blacklist:
+    - "lobby"
+
+# List of Bukkit SpawnReasons to block.
+# Typically, NATURAL is the main reason for random environment spawns.
+# JOCKEY and MOUNT are also common for hostile spawns.
+spawn-reasons:
+  - NATURAL
+  - JOCKEY
+  - MOUNT
+
+# Time range of the day when spawns are disabled (in ticks).
+# 0 is 6:00 AM (Sunrise)
+# 12000 is 6:00 PM (Sunset)
+# 13000 is dusk, when normal monster spawning starts in vanilla.
+time:
+  day-start: 0
+  day-end: 13000
+
+# Surface check method:
+# "sky-light"     - Check if block can see the sky (light from sky > 0)
+# "highest-block" - Check if Y coordinate is >= highest block at X/Z location
+# "both"          - Either sky-light OR highest-block (recommended, covers trees/slabs better)
+surface-check:
+  method: "both"
+
+mobs:
+  # Hostile monsters (implementing Monster/Phantom) are blocked by default.
+  # If you want to force block non-hostile mobs during the day, add their type here.
+  # Example: [BAT, SQUID]
+  force-blocked: []
+  
+  # Ignore specific hostile mobs from being blocked.
+  # Example: [WITHER, WARDEN]
+  ignored: []

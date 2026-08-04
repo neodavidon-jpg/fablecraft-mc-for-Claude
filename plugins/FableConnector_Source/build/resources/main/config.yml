@@ -1,0 +1,16 @@
+database:
+  jdbc:
+    url: "jdbc:postgresql://db.naxbeecdizxxaociyvce.supabase.co:6543/postgres?sslmode=require&prepareThreshold=0"
+    username: "postgres"
+    password: Zn7*Qp4!sV9@Lm2R1K"
+    pool-size: 5
+    connection-timeout-ms: 3000
+    prepared-statement-cache-queries: 0
+
+tasks:
+  subscription-poll-interval-minutes: 2
+  stats-sync-interval-minutes: 5
+
+link-code:
+  ttl-minutes: 10
+  length: 6

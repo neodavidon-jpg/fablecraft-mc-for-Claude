@@ -1,0 +1,52 @@
+{
+  "stats": {
+    "minecraft:picked_up": {
+      "minecraft:carrot": 1,
+      "minecraft:dirt": 51,
+      "minecraft:shield": 1,
+      "minecraft:wheat_seeds": 2,
+      "minecraft:chicken": 1
+    },
+    "minecraft:dropped": {
+      "minecraft:wheat_seeds": 2,
+      "minecraft:dirt": 14
+    },
+    "minecraft:mined": {
+      "minecraft:short_grass": 15,
+      "minecraft:oak_leaves": 1,
+      "minecraft:dirt": 1
+    },
+    "minecraft:custom": {
+      "minecraft:damage_resisted": 165,
+      "minecraft:damage_blocked_by_shield": 2950,
+      "minecraft:time_since_rest": 13369,
+      "minecraft:walk_one_cm": 19564,
+      "minecraft:leave_game": 2,
+      "minecraft:mob_kills": 3,
+      "minecraft:damage_taken": 251,
+      "minecraft:damage_dealt": 175,
+      "minecraft:play_time": 13369,
+      "minecraft:jump": 279,
+      "minecraft:time_since_death": 13369,
+      "minecraft:drop": 3,
+      "minecraft:sprint_one_cm": 12281,
+      "minecraft:fall_one_cm": 9921,
+      "minecraft:total_world_time": 13369,
+      "minecraft:fly_one_cm": 53492,
+      "minecraft:crouch_one_cm": 502,
+      "minecraft:sneak_time": 188
+    },
+    "minecraft:killed": {
+      "minecraft:chicken": 1,
+      "minecraft:sheep": 1,
+      "minecraft:armadillo": 1
+    },
+    "minecraft:used": {
+      "minecraft:chicken": 1,
+      "minecraft:carrot": 1,
+      "minecraft:shield": 5,
+      "minecraft:dirt": 37
+    }
+  },
+  "DataVersion": 4671
+}

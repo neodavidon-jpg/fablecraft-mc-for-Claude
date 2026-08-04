@@ -1,0 +1,35 @@
+#     _____            __
+#    / ___/___  ____  / /________  __
+#    \__ \/ _ \/ __ \/ __/ ___/ / / /
+#   ___/ /  __/ / / / /_/ /  / /_/ /
+#  /____/\___/_/ /_/\__/_/   \__, /
+#                           /____/
+# DOCUMENTATION: https://squareplugins.gitbook.io/sentry
+# DISCORD SUPPORT: https://discord.gg/7cFjDnSpEs - CHECK THE DOCUMENTATION BEFORE ASKING FOR HELP!
+#
+# GO GET SENTRY PRIME NOW: https://squareplugins.gitbook.io/sentry/prime
+
+# Enable this module? true / false
+module-enabled: true
+
+# This module is used to block players from EXECUTING the command,
+# if you need to prevent them from even SEEING the command, see the tab-complete-blocker module.
+
+# Overrides commands from other plugins or mods.
+# You can use this to remove some dangerous public command or any other specific command.
+command-overrider:
+  enabled: true
+  commands:
+    # In the example below,
+    # If you DO have the permission-bypass permission, you can use the original command and Sentry will not handle the "pl" command.
+    # If you DO NOT have the permission-bypass permission, and you tried to run /pl, Sentry will send you the error-message.
+    pl:
+      error-message: "&cHey! You are not allowed to use this command."
+      permission-bypass: "sentry.override.pl"
+      aliases: [plugins]
+
+    # In this example, there's some command that "destroys the entire server", so Sentry
+    # will handle the command instead, and no one can bypass this as there is no "permission-bypass" entry.
+    destroyeverything:
+      error-message: "&cHey! You are not allowed to use this command."
+      aliases: [anotherdestroyeverythingcommand]

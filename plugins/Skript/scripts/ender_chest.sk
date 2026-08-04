@@ -1,0 +1,169 @@
+﻿# ==========================================
+# НАСТРОЙКА КОЛИЧЕСТВА СТРАНИЦ
+# ==========================================
+options:
+    max_pages: 3 # Сколько страниц будет в сундуке
+
+# ==========================================
+# ФУНКЦИЯ ОТКРЫТИЯ И ОБНОВЛЕНИЯ СУНДУКА
+# ==========================================
+function openEnderChest(p: player, page: integer):
+    set {open_page::%{_p}'s uuid%} to {_page}
+    
+    # Проверяем, открыт ли уже Ender Chest у игрока
+    if name of top inventory of {_p} is "Ender Chest":
+        set {_gui} to top inventory of {_p}
+        # Очищаем только рабочую зону (первые 45 слотов), чтобы не моргали стрелки
+        loop 45 times:
+            set slot (loop-number - 1) of {_gui} to air
+    else:
+        # Если сундук закрыт, создаем его с нуля
+        set {_gui} to a new chest inventory with 6 rows named "Ender Chest"
+    
+    # Загружаем вещи для конкретной страницы
+    if {enderchest::%{_p}'s uuid%::%{_page}%::*} is set:
+        set slots (all integers from 0 to 53) of {_gui} to {enderchest::%{_p}'s uuid%::%{_page}%::*}
+        
+    # Кнопка "Назад" (слот 45)
+    if {_page} > 1:
+        set slot 45 of {_gui} to arrow named "§a« Предыдущая страница (%{_page} - 1%)"
+    else:
+        set slot 45 of {_gui} to red stained glass pane named "§cПервая страница"
+        
+    # Информация (слот 49)
+    set slot 49 of {_gui} to paper named "§eСтраница: §b%{_page}% §7/ §b{@max_pages}"
+        
+    # Кнопка "Вперед" (слот 53)
+    if {_page} < {@max_pages}:
+        set slot 53 of {_gui} to arrow named "§aСледующая страница (%{_page} + 1%) »"
+    else:
+        set slot 53 of {_gui} to red stained glass pane named "§cПоследняя страница"
+        
+    # Открываем инвентарь только если он еще не был открыт (чтобы курсор не сбрасывался)
+    if name of top inventory of {_p} is not "Ender Chest":
+        open {_gui} to {_p}
+
+# ==========================================
+# 1. КОМАНДА /EC И /ENDERCHEST
+# ==========================================
+command /enderchest:
+    aliases: /ec
+    trigger:
+        play sound "block.ender_chest.open" with volume 1 and pitch 1 to player
+        openEnderChest(player, 1)
+
+# ==========================================
+# 2. ОТКРЫТИЕ ЧЕРЕЗ БЛОК
+# ==========================================
+on right click on ender chest:
+    cancel event
+    play sound "block.ender_chest.open" with volume 1 and pitch 1 to player
+    openEnderChest(player, 1)
+
+# Бесшовное переключение страниц в один клик
+on inventory click:
+    if name of top inventory of player is "Ender Chest":
+        set {_page} to {open_page::%player's uuid%}
+        
+        # Блокируем клики по кнопкам управления
+        if clicked slot is 45 or 49 or 53:
+            cancel event
+        
+        # Клик по кнопке "Назад"
+        if clicked slot is 45:
+            if {_page} > 1:
+                # 1. Сохраняем предметы текущей страницы
+                clear {enderchest::%player's uuid%::%{_page}%::*}
+                loop 54 times:
+                    set {enderchest::%player's uuid%::%{_page}%::%loop-number - 1%} to slot (loop-number - 1) of top inventory of player
+                
+                # 2. Мгновенно обновляем содержимое без закрытия окна
+                play sound "ui.button.click" with volume 1 and pitch 1 to player
+                openEnderChest(player, {_page} - 1)
+                stop
+                
+        # Клик по кнопке "Вперед"
+        if clicked slot is 53:
+            if {_page} < {@max_pages}:
+                # 1. Сохраняем предметы текущей страницы
+                clear {enderchest::%player's uuid%::%{_page}%::*}
+                loop 54 times:
+                    set {enderchest::%player's uuid%::%{_page}%::%loop-number - 1%} to slot (loop-number - 1) of top inventory of player
+                
+                # 2. Мгновенно обновляем содержимое без закрытия окна
+                play sound "ui.button.click" with volume 1 and pitch 1 to player
+                openEnderChest(player, {_page} + 1)
+                stop
+
+# Сохранение при окончательном выходе из сундука
+on inventory close:
+    if name of top inventory of player is "Ender Chest":
+        set {_page} to {open_page::%player's uuid%}
+        if {_page} is set:
+            clear {enderchest::%player's uuid%::%{_page}%::*}
+            loop 54 times:
+                set {enderchest::%player's uuid%::%{_page}%::%loop-number - 1%} to slot (loop-number - 1) of top inventory of player
+            
+            # Включаем звук закрытия только если игрок реально нажал ESC / закрыл инвентарь
+            wait 1 tick
+            if name of top inventory of player is not "Ender Chest":
+                play sound "block.ender_chest.close" with volume 1 and pitch 1 to player
+                clear {open_page::%player's uuid%}
+
+# ==========================================
+# 3. ДОБЫЧА СПАВНЕРОВ ШЁЛКОВЫМ КАСАНИЕМ
+# ==========================================
+on break of spawner:
+    if player's tool is enchanted with silk touch:
+        cancel event
+        set block to air
+        drop 1 of spawner at event-location
+
+# ==========================================
+# 4. ХРАНИЛИЩЕ В СПАВНЕРЕ (ЗАПРЕТ НА СПАВНЕРЫ)
+# ==========================================
+on right click on spawner:
+    if player is sneaking:
+        stop
+    
+    cancel event
+    set {_loc} to location of event-block
+    set {_spawner_gui} to a new chest inventory with 3 rows named "Сейф Спавнера"
+    
+    if {spawner::%{_loc}%::*} is set:
+        set slots (all integers from 0 to 26) of {_spawner_gui} to {spawner::%{_loc}%::*}
+        
+    open {_spawner_gui} to player
+    set {opened_spawner::%player's uuid%} to {_loc}
+
+on inventory click:
+    if name of top inventory of player is "Сейф Спавнера":
+        set {_item} to "%event-item%"
+        if {_item} contains "spawner":
+            cancel event
+            send "§cНельзя класть спавнеры внутрь спавнера!" to player
+            stop
+            
+        set {_click} to lowercase "%click type%"
+        if {_click} contains "shift":
+            set {_shift_item} to "%event-item%"
+            if {_shift_item} contains "spawner":
+                cancel event
+                send "§cНельзя класть спавнеры внутрь спавнера!" to player
+
+on inventory close:
+    if name of top inventory of player is "Сейф Спавнера":
+        set {_loc} to {opened_spawner::%player's uuid%}
+        if {_loc} is set:
+            clear {spawner::%{_loc}%::*}
+            loop 27 times:
+                set {spawner::%{_loc}%::%loop-number - 1%} to slot (loop-number - 1) of top inventory of player
+            clear {opened_spawner::%player's uuid%}
+
+on break of spawner:
+    set {_loc} to location of event-block
+    if {spawner::%{_loc}%::*} is set:
+        loop {spawner::%{_loc}%::*}:
+            if loop-value is not air:
+                drop loop-value at {_loc}
+        clear {spawner::%{_loc}%::*}

@@ -1,0 +1,349 @@
+﻿# ==========================================
+# VoidSMP: Система Пати (v2)
+# ==========================================
+
+# ── ПРИГЛАШЕНИЕ ──
+command /party [<text>] [<player>]:
+    trigger:
+        set {_u} to uuid of player
+
+        if arg-1 is not set:
+            send "&8&m──────────────────────────"
+            send "&b&l⚡ Команды группы:"
+            send " &8» &e/party invite <ник> &8— &7Пригласить"
+            send " &8» &e/party accept &8— &7Принять"
+            send " &8» &e/party deny &8— &7Отклонить"
+            send " &8» &e/party leave &8— &7Покинуть"
+            send " &8» &e/party check &8— &7Список"
+            send " &8» &e/tpa <ник> &8— &7Телепорт к участнику"
+            send "&8&m──────────────────────────"
+            stop
+
+        if arg-1 is "invite" or "add":
+            if arg-2 is not set:
+                send "&cУкажите игрока: /party invite <ник>"
+                stop
+            if arg-2 is player:
+                send "&cВы не можете пригласить сами себя."
+                stop
+            set {_tu} to uuid of arg-2
+            if {party::%{_tu}%} is set:
+                send "&cЭтот игрок уже состоит в группе."
+                stop
+            
+            if {party::%{_u}%} is not set:
+                set {party::%{_u}%} to {_u}
+            else if {party::%{_u}%} is not {_u}:
+                send "&cТолько лидер группы может приглашать игроков."
+                stop
+
+            set {party::invites::%{_tu}%} to {_u}
+            set {party::invites::from::%{_tu}%} to player's name
+            send "&aВы пригласили &e%arg-2% &aв группу." to player
+            send "&8&m──────────────────────────" to arg-2
+            send "&e%player% &aпригласил вас в группу!" to arg-2
+            send "" to arg-2
+
+            # Кликабельные кнопки
+            send formatted "<tooltip:&aНажмите чтобы принять><cmd:/partyaccept>&a&l[✔ Принять]<reset>" and "  " and "<tooltip:&cНажмите чтобы отклонить><cmd:/partydecline>&c&l[✘ Отклонить]<reset>" to arg-2
+
+            send "&8&m──────────────────────────" to arg-2
+            stop
+
+        if arg-1 is "accept":
+            execute player command "/partyaccept"
+            stop
+
+        if arg-1 is "deny":
+            execute player command "/partydecline"
+            stop
+
+        if arg-1 is "leave":
+            if {party::%{_u}%} is not set:
+                send "&cВы не состоите в группе."
+                stop
+            
+            set {_leader} to {party::%{_u}%}
+
+            if {_leader} is {_u}:
+                loop all players:
+                    if {party::%uuid of loop-player%} is {_leader}:
+                        send "&c☠ Лидер &e%player% &cраспустил группу." to loop-player
+                        delete {party::%uuid of loop-player%}
+            else:
+                delete {party::%{_u}%}
+                send "&cВы покинули группу." to player
+                loop all players:
+                    if {party::%uuid of loop-player%} is {_leader}:
+                        send "&e%player% &cпокинул группу." to loop-player
+            stop
+
+        if arg-1 is "check":
+            if {party::%{_u}%} is not set:
+                send "&cВы не состоите в группе."
+                stop
+            set {_leader} to {party::%{_u}%}
+            send "&8&m──────────────────────────"
+            send "&b&lСписок вашей группы:"
+            loop all players:
+                if {party::%uuid of loop-player%} is {_leader}:
+                    if uuid of loop-player is {_leader}:
+                        send "&8» &e%loop-player% &6⭐ Лидер"
+                    else:
+                        send "&8» &f%loop-player%"
+            send "&8&m──────────────────────────"
+            stop
+
+        # Если ввели ник сразу: /party PlayerName
+        if arg-1 is not "invite", "add", "accept", "deny", "leave" or "check":
+            set {_p} to arg-1 parsed as player
+            if {_p} is online:
+                execute player command "/party invite %{_p}%"
+                stop
+            else:
+                send "&cИспользование: /party <игрок/accept/leave/check>"
+                stop
+
+# ── ПРИНЯТЬ ПРИГЛАШЕНИЕ ──
+command /partyaccept:
+    trigger:
+        set {_u} to uuid of player
+        if {party::invites::%{_u}%} is not set:
+            send "&cУ вас нет активных приглашений."
+            stop
+        set {_leader} to {party::invites::%{_u}%}
+        
+        if {party::%{_leader}%} is not set:
+            send "&cЭта группа больше не существует."
+            delete {party::invites::%{_u}%}
+            delete {party::invites::from::%{_u}%}
+            stop
+
+        if {party::%{_u}%} is set:
+            send "&cВы уже состоите в группе. Сначала покиньте её."
+            stop
+
+        set {party::%{_u}%} to {_leader}
+        delete {party::invites::%{_u}%}
+        delete {party::invites::from::%{_u}%}
+
+        send "&a✔ Вы присоединились к группе!" to player
+        loop all players:
+            if {party::%uuid of loop-player%} is {_leader}:
+                if loop-player is not player:
+                    send "&e%player% &aприсоединился к группе!" to loop-player
+        stop
+
+# ── ОТКЛОНИТЬ ПРИГЛАШЕНИЕ ──
+command /partydecline:
+    trigger:
+        set {_u} to uuid of player
+        if {party::invites::%{_u}%} is not set:
+            send "&cУ вас нет приглашений."
+            stop
+        set {_fromName} to {party::invites::from::%{_u}%}
+        set {_leaderUUID} to {party::invites::%{_u}%}
+        delete {party::invites::%{_u}%}
+        delete {party::invites::from::%{_u}%}
+        send "&c✘ Вы отклонили приглашение." to player
+        
+        # Уведомляем лидера
+        loop all players:
+            if uuid of loop-player is {_leaderUUID}:
+                send "&c✘ &e%player% &cотклонил приглашение в группу." to loop-player
+
+# ==========================================
+# Телепорт к участнику Пати (с запросом)
+# ==========================================
+
+command /tpa [<player>]:
+    trigger:
+        if arg-1 is not set:
+            send "&cУкажите игрока: /tpa <ник>"
+            stop
+        if arg-1 is player:
+            send "&cНельзя телепортироваться к себе."
+            stop
+            
+        set {_u} to uuid of player
+        set {_tu} to uuid of arg-1
+
+        if {party::%{_u}%} is not set:
+            send "&cВы должны состоять в группе с этим игроком!"
+            stop
+        if {party::%{_u}%} is not {party::%{_tu}%}:
+            send "&cЭтот игрок не в вашей группе!"
+            stop
+
+        # Проверка: игрок отключил телепорты?
+        if {tptoggle::%{_tu}%} is true:
+            send "&cЭтот игрок отключил запросы на телепортацию." to player
+            stop
+
+        # Проверка: уже есть ожидающий запрос?
+        if {tpa::pending::%{_tu}%} is set:
+            send "&cЭтот игрок уже имеет ожидающий запрос на телепортацию."
+            stop
+
+        # Отправляем запрос
+        set {tpa::pending::%{_tu}%} to {_u}
+        set {tpa::pending::name::%{_tu}%} to player's name
+        
+        send "&aЗапрос на телепортацию отправлен &e%arg-1%&a. Ожидайте..." to player
+
+        send "&8&m──────────────────────────" to arg-1
+        send "&e%player% &bхочет телепортироваться к вам!" to arg-1
+        send "" to arg-1
+        send formatted "<tooltip:&aПринять телепорт><cmd:/tpaccept>&a&l[✔ Принять]<reset>" and "  " and "<tooltip:&cОтклонить телепорт><cmd:/tpdecline>&c&l[✘ Отклонить]<reset>" to arg-1
+        send "&8&m──────────────────────────" to arg-1
+        
+        # Таймаут 30 секунд
+        wait 30 seconds
+        if {tpa::pending::%{_tu}%} is {_u}:
+            delete {tpa::pending::%{_tu}%}
+            delete {tpa::pending::name::%{_tu}%}
+            send "&cЗапрос на телепортацию к &e%arg-1% &cистёк." to player
+
+# ── ПРИНЯТЬ ТЕЛЕПОРТ ──
+command /tpaccept:
+    trigger:
+        set {_u} to uuid of player
+        if {tpa::pending::%{_u}%} is not set:
+            send "&cУ вас нет входящих запросов на телепортацию."
+            stop
+        
+        set {_senderUUID} to {tpa::pending::%{_u}%}
+        set {_senderName} to {tpa::pending::name::%{_u}%}
+        delete {tpa::pending::%{_u}%}
+        delete {tpa::pending::name::%{_u}%}
+        
+        # Находим отправителя
+        set {_sender} to {_senderUUID} parsed as offline player
+        if {_sender} is not online:
+            send "&cИгрок %{_senderName}% больше не в сети."
+            stop
+        
+        send "&a✔ Вы приняли запрос на телепортацию от &e%{_senderName}%&a!" to player
+        send "&a✔ &e%player% &aпринял ваш запрос! Телепортация через 5 секунд..." to {_sender}
+        
+        # Запускаем каст телепортации для отправителя
+        startTpaCast({_sender}, player)
+
+# ── ОТКЛОНИТЬ ТЕЛЕПОРТ ──
+command /tpdecline:
+    trigger:
+        set {_u} to uuid of player
+        if {tpa::pending::%{_u}%} is not set:
+            send "&cУ вас нет входящих запросов."
+            stop
+        
+        set {_senderUUID} to {tpa::pending::%{_u}%}
+        delete {tpa::pending::%{_u}%}
+        delete {tpa::pending::name::%{_u}%}
+        
+        send "&c✘ Вы отклонили запрос на телепортацию." to player
+        
+        # Уведомляем отправителя
+        loop all players:
+            if uuid of loop-player is {_senderUUID}:
+                send "&c✘ &e%player% &cотклонил ваш запрос на телепортацию." to loop-player
+
+# ── Каст телепортации (5 секунд) ──
+function startTpaCast(sender: player, target: player):
+    set {_u} to uuid of {_sender}
+    
+    send "&b&lТелепортация к &e%{_target}%&b... Не двигайтесь 5 секунд!" to {_sender}
+    
+    set {_px} to x-coordinate of {_sender}
+    set {_py} to y-coordinate of {_sender}
+    set {_pz} to z-coordinate of {_sender}
+    set {_startHealth} to health of {_sender}
+
+    set {teleporting::%{_u}%} to true
+
+    loop 5 times:
+        wait 1 second
+        if {teleporting::%{_u}%} is not set:
+            stop
+        
+        set {_cx} to x-coordinate of {_sender}
+        set {_cy} to y-coordinate of {_sender}
+        set {_cz} to z-coordinate of {_sender}
+        
+        set {_dx} to {_cx} - {_px}
+        set {_dy} to {_cy} - {_py}
+        set {_dz} to {_cz} - {_pz}
+        set {_distSq} to ({_dx} * {_dx}) + ({_dy} * {_dy}) + ({_dz} * {_dz})
+        
+        if {_distSq} > 0.25:
+            send "&cВы пошевелились! Телепортация отменена." to {_sender}
+            play sound "block.glass.break" with volume 1 with pitch 1 at {_sender}
+            delete {teleporting::%{_u}%}
+            stop
+
+        if health of {_sender} < {_startHealth}:
+            send "&cВы получили урон! Телепортация отменена." to {_sender}
+            play sound "block.glass.break" with volume 1 with pitch 1 at {_sender}
+            delete {teleporting::%{_u}%}
+            stop
+        set {_startHealth} to health of {_sender}
+
+        set {_timeLeft} to 5 - loop-value
+        if {_timeLeft} > 0:
+            send action bar "&bОсталось &e%{_timeLeft}% &bсек." to {_sender}
+            play sound "block.note_block.hat" with volume 0.5 with pitch 1 at {_sender}
+            
+            set {_w} to {_sender}'s world
+            execute console command "execute in %{_w}% run particle minecraft:portal %{_cx}% %{_cy}+1% %{_cz}% 0.5 1 0.5 0.1 20 force"
+
+    # Успешный телепорт
+    if {teleporting::%{_u}%} is set:
+        delete {teleporting::%{_u}%}
+        teleport {_sender} to {_target}
+        play sound "entity.enderman.teleport" with volume 1 with pitch 1 at {_sender}
+        play sound "entity.enderman.teleport" with volume 1 with pitch 1 at {_target}
+        
+        execute console command "effect give %{_sender}% minecraft:blindness 2 1 true"
+        
+        set {_w} to {_sender}'s world
+        set {_cx} to x-coordinate of {_sender}
+        set {_cy} to y-coordinate of {_sender}
+        set {_cz} to z-coordinate of {_sender}
+        execute console command "execute in %{_w}% run particle minecraft:portal %{_cx}% %{_cy}+1% %{_cz}% 1 1 1 0.5 100 force"
+        send "&aВы телепортировались к &e%{_target}%&a!" to {_sender}
+
+on damage:
+    if victim is a player:
+        set {_u} to uuid of victim
+        if {teleporting::%{_u}%} is set:
+            delete {teleporting::%{_u}%}
+            send "&cВы получили урон! Телепортация отменена." to victim
+            play sound "block.glass.break" with volume 1 and pitch 1.0 at victim
+
+# ==========================================
+# Настройки телепортации (/tptoggle)
+# ==========================================
+
+command /tptoggle:
+    trigger:
+        set {_u} to uuid of player
+        if {tptoggle::%{_u}%} is not set:
+            set {tptoggle::%{_u}%} to true
+            send "&c✘ Вы отключили входящие запросы на телепортацию." to player
+        else:
+            delete {tptoggle::%{_u}%}
+            send "&a✔ Вы включили входящие запросы на телепортацию." to player
+
+# ── Перехват команд телепортации (/tp, /teleport) ──
+on command:
+    if command is "tp" or "teleport" or "minecraft:tp" or "essentials:tp" or "cmi:tp":
+        set {_cmd} to full command
+        set {_args::*} to {_cmd} split at " "
+        # Проверяем все аргументы на наличие ника игрока (начиная со второго элемента)
+        loop {_args::*}:
+            set {_p} to loop-value parsed as player
+            if {_p} is online:
+                if {tptoggle::%uuid of {_p}%} is true:
+                    cancel event
+                    send "&cИгрок &e%{_p}% &cотключил телепортацию к себе." to player
+                    stop

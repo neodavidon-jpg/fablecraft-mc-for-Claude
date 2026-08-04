@@ -1,0 +1,29 @@
+# ======================================================
+# CUSTOM SUMMON COMMAND (FableCraft)
+# ======================================================
+# Usage: /summon <mob> <количество>
+# Limit: 64 mobs at once
+
+command /summon [<entity type>] [<integer>]:
+    permission: fablecraft.summon
+    trigger:
+        if arg-1 is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fИспользование: /summon <моб> <количество>" to player
+            stop
+
+        set {_qty} to arg-2
+        if {_qty} is not set:
+            set {_qty} to 1
+
+        if {_qty} > 64:
+            set {_qty} to 64
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fМаксимальное количество — 64. Установлено 64." to player
+
+        if {_qty} < 1:
+            set {_qty} to 1
+
+        loop {_qty} times:
+            spawn arg-1 at player
+
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПризвано %{_qty}% мобов: &e%arg-1%" to player
+

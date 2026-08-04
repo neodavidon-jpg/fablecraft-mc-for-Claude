@@ -1,0 +1,108 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      display-condition: 'true'
+      header:
+      - ''
+      - '<gradient:#f97316:#dc2626:#facc15>╔═══════════════════════╗</gradient>'
+      - '<gradient:#f97316:#dc2626:#facc15></gradient>         <gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient>         <gradient:#f97316:#dc2626:#facc15></gradient>'
+      - ''
+      footer:
+      - ''
+      - '<gray>⚔ ᴋɪʟʟꜱ: <#f97316>%statistic_player_kills%</#f97316> <gray>|</gray> ☠ ᴅᴇᴀᴛʜꜱ: <#f97316>%statistic_deaths%</#f97316></gray>'
+      - '<gray>⌚ ᴘʟᴀʏᴛɪᴍᴇ: <#f97316>%statistic_time_played%</#f97316></gray>'
+      - ''
+      - '<gray>ᴘɪɴɢ: <#f97316>%ping%ᴍꜱ</#f97316></gray>'
+      - ''
+      - '<gradient:#f97316:#dc2626:#facc15>  &lꜱᴇᴀꜱᴏɴ 1  </gradient>'
+      - '<gradient:#f97316:#dc2626:#facc15>╚═══════════════════════╝</gradient>'
+      - ''
+
+scoreboard:
+  enabled: false
+
+# TAB Core Settings
+placeholder-refresh-intervals:
+  default-refresh-interval: 500
+
+placeholders:
+  date-format: dd.MM.yyyy
+  time-format: '[HH:mm:ss / h:mm a]'
+  time-offset: 0
+  register-tab-expansion: true
+  locale: en-US
+
+scoreboard-teams:
+  enabled: true
+  case-sensitive-sorting: true
+  sorting-types: []
+  enable-collision: true
+  invisible-nametags: false
+  can-see-friendly-invisibles: false
+  disable-condition: '%world%=disabledworld'
+
+tablist-name-formatting:
+  enabled: true
+  disable-condition: '%world%=disabledworld'
+
+proxy-support:
+  enabled: true
+  channel-name-suffix: TAB
+  type: PLUGIN
+  plugin:
+    name: RedisBungee
+  redis:
+    url: redis://:password@localhost:6379/0
+  rabbitmq:
+    exchange: plugin
+    url: amqp://guest:guest@localhost:5672/%2F
+
+# Essential technical settings to prevent warnings
+prevent-spectator-effect:
+  enabled: false
+debug: false
+use-online-uuid-in-tablist: true
+permission-refresh-interval: 1000
+compensate-for-packetevents-bug: false
+assign-groups-by-permissions: false
+primary-group-finding-list:
+- Owner
+- owner
+- s.moder
+- S.moder
+- Admin
+- admin
+- m.moder
+- M.moder
+- Helper
+- helper
+- VIP
+- vip
+- default
+belowname-objective:
+  fancy-value-default: NPC
+  fancy-value: '&c%ping%ms'
+  enabled: false
+global-playerlist:
+  update-latency: false
+  enabled: false
+playerlist-objective:
+  enabled: false
+  title: TAB
+  value: ''
+  render-type: INTEGER
+config-version: 6
+components:
+  minimessage-support: true
+  disable-shadow-for-heads: true
+bossbar:
+  enabled: false
+layout:
+  enabled: false
+mysql:
+  enabled: false
+per-world-playerlist:
+  enabled: false
+ping-spoof:
+  enabled: false

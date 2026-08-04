@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 26.17.20.166
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1783331181326
+  login: 1783331140398
+money: '0'
+last-account-name: _migoose_
+logoutlocation:
+  world: 5a380610-b70e-4045-93b9-eecb4e3e49b2
+  world-name: world
+  x: -38.62836168867684
+  y: 86.0
+  z: 249.46187938570998
+  yaw: -77.46551513671875
+  pitch: 10.993971824645996

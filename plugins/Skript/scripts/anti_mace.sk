@@ -1,0 +1,62 @@
+# ======================================================
+# MACE CONTROL SYSTEM (FABLE SMP)
+# ======================================================
+
+# Default status: Mace is disabled (banned) for non-OPs
+on load:
+    if {mace.disabled} is not set:
+        set {mace.disabled} to true
+
+command /mace [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fИспользование: &e/mace <on|off|status>" to player
+            stop
+            
+        if arg-1 is "on" or "enable":
+            set {mace.disabled} to false
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &aБулава была полностью ВКЛЮЧЕНА на сервере!" to player
+            
+        else if arg-1 is "off" or "disable":
+            set {mace.disabled} to true
+            # Clean up all non-op players' inventories immediately
+            loop all players:
+                if loop-player is not op:
+                    if loop-player has mace:
+                        remove all mace from loop-player's inventory
+                        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cБулава была изъята (отключена на сервере)!" to loop-player
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cБулава была полностью ВЫКЛЮЧЕНА (запрещена) на сервере!" to player
+            
+        else if arg-1 is "status":
+            if {mace.disabled} is true:
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fСтатус булавы: &cВЫКЛЮЧЕНА (запрещена для обычных игроков)" to player
+            else:
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fСтатус булавы: &aВКЛЮЧЕНА (доступна всем)" to player
+
+on craft of mace:
+    if {mace.disabled} is true:
+        if player is not op:
+            cancel event
+            send "&cБулава отключена на сервере!" to player
+
+on pick up of mace:
+    if {mace.disabled} is true:
+        if player is not op:
+            cancel event
+            send "&cОбычным игрокам запрещено подбирать булаву!" to player
+
+on inventory click:
+    if {mace.disabled} is true:
+        if player is not op:
+            if event-item is mace:
+                cancel event
+                remove mace from player's inventory
+                send "&cБулава удалена из вашего инвентаря, так как она отключена!" to player
+
+on join:
+    if {mace.disabled} is true:
+        if player is not op:
+            if player has mace:
+                remove all mace from player's inventory
+                send "&cБулава была удалена из вашего инвентаря, так как она отключена!" to player

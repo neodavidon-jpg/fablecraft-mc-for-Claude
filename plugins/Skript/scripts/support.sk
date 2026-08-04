@@ -1,0 +1,12 @@
+command /support <text>:
+    usage: /support <сообщение>
+    trigger:
+        if arg-1 is not set:
+            send "&cИспользование: /support <сообщение>" to player
+            stop
+        # Отправляем сообщение всем игрокам с ролью OP (или можно добавить проверку через LuckPerms)
+        loop all players:
+            if loop-player is op:
+                send "&c[ПОДДЕРЖКА] &e%player% &fпишет: &7%arg-1%" to loop-player
+        
+        send "&aВаш запрос в поддержку отправлен администрации." to player

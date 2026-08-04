@@ -1,0 +1,12 @@
+﻿on block break:
+    if event-block is oak log or spruce log or birch log or jungle log or acacia log or dark oak log or mangrove log or cherry log or warped stem or crimson stem:
+        wait 1 tick
+        loop blocks in radius 5 of event-block:
+            if "%loop-block%" contains "leaves" or "azalea":
+                set {_hasLog} to false
+                loop blocks in radius 4 of loop-block:
+                    if loop-block-2 is oak log or spruce log or birch log or jungle log or acacia log or dark oak log or mangrove log or cherry log or warped stem or crimson stem:
+                        set {_hasLog} to true
+                        stop loop
+                if {_hasLog} is false:
+                    set loop-block to air

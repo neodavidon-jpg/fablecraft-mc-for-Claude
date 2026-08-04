@@ -1,0 +1,126 @@
+﻿# ======================================================
+# PVP SYSTEM (ВЕРСИЯ БЕЗ КД В БОЮ)
+# ======================================================
+
+# =========================
+# ПЕРЕМЕННЫЕ
+# =========================
+# {pvp.state} = off / on
+# {pvp.timer.state} = idle / starting
+# {pvp.timer} = секунды
+# {pvp.cancel} = отмена
+
+# =========================
+# ВКЛ/ВЫКЛ (ВРУЧНУЮ)
+# =========================
+command /pvptoggle:
+    permission: op
+    trigger:
+        if {pvp.state} is "on":
+            set {pvp.state} to "off"
+            broadcast "&c⚔ PvP ВЫКЛЮЧЕНО!"
+            send title "&cPvP OFF" with subtitle "&7PvP отключено" to all players
+        else:
+            set {pvp.state} to "on"
+            broadcast "&a⚔ PvP ВКЛЮЧЕНО!"
+            send title "&aPvP ON" with subtitle "&7Бои разрешены" to all players
+
+# =========================
+# ТАЙМЕР ЗАПУСКА (5 МИНУТ)
+# =========================
+command /pvpstart:
+    permission: op
+    trigger:
+        if {pvp.timer.state} is "starting":
+            send "&e[PvP] Таймер уже идёт!" to player
+            stop
+
+        set {pvp.timer.state} to "starting"
+        set {pvp.timer} to 300 
+        set {pvp.cancel} to false
+
+        broadcast "&e⚔ PvP старт через 5 минут!"
+        send title "&ePvP START" with subtitle "&7Приготовьтесь..." to all players for 3 seconds
+
+        loop 300 times:
+            if {pvp.cancel} is true:
+                stop loop
+
+            # Исправленный расчет времени для экшн-бара
+            set {_m} to floor({pvp.timer} / 60)
+            set {_s} to {pvp.timer} - ({_m} * 60)
+            
+            send action bar "&e&lДО ПВП: &f%{_m}% мин. %{_s}% сек." to all players
+            
+            wait 1 second
+            subtract 1 from {pvp.timer}
+
+        # ФИНАЛЬНЫЙ ЗАПУСК
+        if {pvp.cancel} is false:
+            set {pvp.timer.state} to "idle"
+            set {pvp.timer} to 0
+            set {pvp.state} to "on"
+            broadcast "&a&l⚔ ПВП ВКЛЮЧЕНО! &fУдачи..."
+            send title "&aПВП ВКЛЮЧЕНО!" with subtitle "&7Бой начался" to all players for 3 seconds
+
+# =========================
+# ОТМЕНА ТАЙМЕРА
+# =========================
+command /pvpcancel:
+    permission: op
+    trigger:
+        set {pvp.cancel} to true
+        set {pvp.state} to "off"
+        set {pvp.timer.state} to "idle"
+        set {pvp.timer} to 0
+        send title "&cCANCELLED" with subtitle "&7PvP не запущено" to all players for 3 seconds
+        broadcast "&c⚠ PvP сброшено администратором."
+
+# =========================
+# СИСТЕМА УРОНА И COMBAT LOG
+# =========================
+on damage of player:
+    if attacker is a player:
+        if {pvp.state} is not "on":
+            cancel event
+            send "&cPvP еще не включено!" to attacker
+        else:
+            set {combat::%uuid of victim%} to 15
+            set {combat::%uuid of attacker%} to 15
+
+every 1 second:
+    loop all players:
+        set {_u} to uuid of loop-player
+        if {combat::%{_u}%} is set:
+            subtract 1 from {combat::%{_u}%}
+            if {combat::%{_u}%} > 0:
+                send action bar "&c⚔ В бою: &e%{combat::%{_u}%}% &cсек." to loop-player
+            else:
+                delete {combat::%{_u}%}
+                send action bar "&a✔ Вы вышли из боя! Можно выходить из игры." to loop-player
+
+on quit:
+    set {_u} to uuid of player
+    if {combat::%{_u}%} is set:
+        delete {combat::%{_u}%}
+        kill player
+        broadcast "&c☠ &e%player% &cвышел из игры во время PvP и был убит!"
+
+on death of player:
+    set {_u} to uuid of victim
+    if {combat::%{_u}%} is set:
+        delete {combat::%{_u}%}
+        # Убийца (если он есть) остается в бою, его таймер не сбрасывается.
+
+# =========================
+# БЛОКИРОВКА КОМАНД В БОЮ
+# =========================
+on command:
+    set {_u} to uuid of player
+    if {combat::%{_u}%} is set:
+        # Разрешаем командам для операторов, Owner'ов или админ-команды
+        if player does not have permission "group.owner":
+            if command is not "pvptoggle" or "pvpstart" or "pvpcancel":
+                if player does not have permission "op":
+                    cancel event
+                    send "&c⚔ &lОШИБКА: &fВо время боя запрещено использовать команды!" to player

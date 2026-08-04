@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1785596341691
+  login: 1785596261598
+money: '0'
+last-account-name: deman67
+logoutlocation:
+  world: b6c8abb5-bacf-44a2-a3c2-01e5efe9c90a
+  world-name: world
+  x: -143.5
+  y: 110.0
+  z: 244.5
+  yaw: -9.072694778442383
+  pitch: 28.34161376953125

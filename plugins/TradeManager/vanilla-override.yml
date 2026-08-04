@@ -1,0 +1,63 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | for permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+
+Villager-Trade-Stock:
+  Farmer:
+    Overrides: &id001 []
+    Remove-Vanilla-Enchantments: false # By setting this to true, it will remove all Enchanted Books / Enchanted Items from Vanilla Trades.
+    Disable-Villager-Discounting: false # By setting this to true, it will prevent any sort of discounting from villagers.
+  Librarian:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Cartographer:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Cleric:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Armorer:
+    Overrides:
+      - EMPTY_SLOT->EMPTY_SLOT->rO0ABXNyABpvcmcuYnVra2l0LnV0aWwuaW8uV3JhcHBlcvJQR+zxEm8FAgABTAADbWFwdAAPTGphdmEvdXRpbC9NYXA7eHBzcgA1Y29tLmdvb2dsZS5jb21tb24uY29sbGVjdC5JbW11dGFibGVNYXAkU2VyaWFsaXplZEZvcm0AAAAAAAAAAAIAAkwABGtleXN0ABJMamF2YS9sYW5nL09iamVjdDtMAAZ2YWx1ZXNxAH4ABHhwdXIAE1tMamF2YS5sYW5nLk9iamVjdDuQzlifEHMpbAIAAHhwAAAABnQAAj09dAALRGF0YVZlcnNpb250AAJpZHQABWNvdW50dAAKY29tcG9uZW50c3QADnNjaGVtYV92ZXJzaW9udXEAfgAGAAAABnQAHm9yZy5idWtraXQuaW52ZW50b3J5Lkl0ZW1TdGFja3NyABFqYXZhLmxhbmcuSW50ZWdlchLioKT3gYc4AgABSQAFdmFsdWV4cgAQamF2YS5sYW5nLk51bWJlcoaslR0LlOCLAgAAeHAAABI/dAAebWluZWNyYWZ0Omdsb2JlX2Jhbm5lcl9wYXR0ZXJuc3EAfgAQAAAAAXNyABdqYXZhLnV0aWwuTGlua2VkSGFzaE1hcDTATlwQbMD7AgABWgALYWNjZXNzT3JkZXJ4cgARamF2YS51dGlsLkhhc2hNYXAFB9rBwxZg0QMAAkYACmxvYWRGYWN0b3JJAAl0aHJlc2hvbGR4cD9AAAAAAAAMdwgAAAAQAAAAAXQAFW1pbmVjcmFmdDpjdXN0b21fbmFtZXQAd3tleHRyYTpbe2JvbGQ6MGIsY29sb3I6ImdyZWVuIixpdGFsaWM6MGIsb2JmdXNjYXRlZDowYixzdHJpa2V0aHJvdWdoOjBiLHRleHQ6IkdMT0JBTCBTRVRUSU5HUyIsdW5kZXJsaW5lZDowYn1dLHRleHQ6IiJ9eABxAH4AFA==->0->0->0->0.0->0->0->0->ALL->ANY->ANY->0->600->EMERALD
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Weaponsmith:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Toolsmith:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Butcher:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Leatherworker:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Mason:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Fisherman:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Shepherd:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Fletcher:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false
+  Wandering-Trader:
+    Overrides: *id001
+    Remove-Vanilla-Enchantments: false
+    Disable-Villager-Discounting: false

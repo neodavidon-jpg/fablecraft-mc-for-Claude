@@ -1,0 +1,238 @@
+# ======================================================
+# GRANT SYSTEM (FABLECRAFT)
+# ======================================================
+
+# Вспомогательная функция: получение красиво отформатированного ранга
+function getFormattedRank(rank: text) -> text:
+    if {_rank} is "owner":
+        return "<gradient:#b91c1c:#f97316>&lᴏᴡɴᴇʀ</gradient>"
+    if {_rank} is "s.moder":
+        return "<gradient:#881337:#f472b6>&lsʀ.ᴍᴏᴅᴇʀ</gradient>"
+    if {_rank} is "m.moder":
+        return "<gradient:#f97316:#facc15>&lᴊʀ.ᴍᴏᴅᴇʀ</gradient>"
+    if {_rank} is "vip":
+        return "<gradient:#15803d:#22c55e:#86efac>&lᴠɪᴘ</gradient>"
+    if {_rank} is "helper":
+        return "<gradient:#00008B:#0000FF>&lʜᴇʟᴘᴇʀ</gradient>"
+    if {_rank} is "support":
+        return "<gradient:#b91c1c:#f97316>&lsᴜᴘᴘᴏʀᴛ</gradient>"
+    if {_rank} is "supporter":
+        return "<gradient:#15803d:#22c55e>&lsᴜᴘᴘᴏʀᴛᴇʀ</gradient>"
+    if {_rank} is "media":
+        return "<gradient:#FF0000:#FFFFFF>&lᴍᴇᴅɪᴀ</gradient>"
+    return "&7%{_rank}%"
+
+# ======================================================
+# Вспомогательная функция: красиво показать список рангов
+# ======================================================
+function showGrantHelp(p: player):
+    send "" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7━━━━━━━━━━━━━━━━━━━━━━━━━━━" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &f  &lВЫДАЧА ПРИВИЛЕГИЙ" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7━━━━━━━━━━━━━━━━━━━━━━━━━━━" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7Использование: &e/grant <ник> <ранг>" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7Снятие:        &e/ungrant <ник> [ранг]" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7━━━━━━━━━━━━━━━━━━━━━━━━━━━" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &f  &lДОСТУПНЫЕ РАНГИ:" to {_p}
+    send "" to {_p}
+    set {_owner_fmt} to getFormattedRank("owner")
+    set {_s_moder_fmt} to getFormattedRank("s.moder")
+    set {_m_moder_fmt} to getFormattedRank("m.moder")
+    set {_vip_fmt} to getFormattedRank("vip")
+    set {_helper_fmt} to getFormattedRank("helper")
+    set {_support_fmt} to getFormattedRank("support")
+    set {_supporter_fmt} to getFormattedRank("supporter")
+    set {_media_fmt} to getFormattedRank("media")
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_owner_fmt}%   &8— &fПолный доступ, OP" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_s_moder_fmt}% &8— &fСтарший модератор" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_m_moder_fmt}% &8— &fМладший модератор" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_support_fmt}% &8— &fТехподдержка" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_vip_fmt}%     &8— &fДонат: 2 сетхома" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_helper_fmt}%   &8— &fПомощник" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_supporter_fmt}% &8— &fПоддержка проекта, есть Ec" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  %{_media_fmt}%     &8— &fРеклама сервера" to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| " to {_p}
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7━━━━━━━━━━━━━━━━━━━━━━━━━━━" to {_p}
+    send "" to {_p}
+
+# ======================================================
+# Вспомогательная функция: показать игроков в сети
+# ======================================================
+function showOnlinePlayers(p: player):
+    if size of all players > 0:
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &f  &lИГРОКИ В СЕТИ:" to {_p}
+        loop all players:
+            set {_nick} to name of loop-player
+            set {_donate} to {donate.rank::%{_nick}%}
+            if {_donate} is set:
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  &7» &e%{_nick}% &8[%getFormattedRank({_donate})%&8]" to {_p}
+            else:
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8|  &7» &e%{_nick}% &8[&7player&8]" to {_p}
+    else:
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7Игроков в сети нет." to {_p}
+
+# ======================================================
+# /grant - Выдача ранга игроку
+# ======================================================
+command /grant [<text>] [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            showGrantHelp(player)
+            showOnlinePlayers(player)
+            stop
+
+        if arg-2 is not set:
+            send "" to player
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &cУкажите ранг для &e%arg-1%&c!" to player
+            showGrantHelp(player)
+            stop
+
+        set {_rank} to arg-2
+        set {_isDonate} to false
+
+        # Определяем ранг
+        if {_rank} is "moder" or "moderator" or "m.moder" or "mmoder" or "jr.moder" or "jrmoder":
+            set {_rank} to "m.moder"
+            set {_display} to "JR.MODER"
+        else if {_rank} is "smoder" or "s.moder" or "smoderator" or "sr.moder" or "srmoder":
+            set {_rank} to "s.moder"
+            set {_display} to "SR.MODER"
+        else if {_rank} is "owner":
+            set {_rank} to "owner"
+            set {_display} to "OWNER"
+        else if {_rank} is "vip" or "donator" or "donor":
+            set {_rank} to "vip"
+            set {_display} to "VIP"
+            set {_isDonate} to true
+        else if {_rank} is "helper":
+            set {_rank} to "helper"
+            set {_display} to "HELPER"
+            set {_isDonate} to true
+        else if {_rank} is "support" or "techsupport" or "tech":
+            set {_rank} to "support"
+            set {_display} to "SUPPORT"
+            set {_isDonate} to false
+        else if {_rank} is "supporter":
+            set {_rank} to "supporter"
+            set {_display} to "SUPPORTER"
+            set {_isDonate} to true
+        else if {_rank} is "media":
+            set {_rank} to "media"
+            set {_display} to "MEDIA"
+            set {_isDonate} to true
+        else:
+            send "" to player
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &cНедопустимый ранг: &e%arg-2%" to player
+            showGrantHelp(player)
+            stop
+
+        # Если это донат-ранг — проверяем, нет ли уже другого доната
+        if {_isDonate} is true:
+            set {_currentDonate} to {donate.rank::%arg-1%}
+            if {_currentDonate} is set:
+                if {_currentDonate} is {_rank}:
+                    send "" to player
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &cУ игрока &e%arg-1% &cуже стоит ранг %getFormattedRank({_currentDonate})%&c!" to player
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7Используй &e/ungrant %arg-1% &7чтобы снять его сначала." to player
+                    send "" to player
+                    stop
+                else:
+                    send "" to player
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &cНельзя выдать %getFormattedRank({_rank})% &cигроку &e%arg-1%&c!" to player
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7У него уже есть донат-ранг: %getFormattedRank({_currentDonate})%" to player
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &7Сначала сними его: &e/ungrant %arg-1% %{_currentDonate}%" to player
+                    send "" to player
+                    stop
+
+        # Выдаём ранг
+        execute console command "lp user %arg-1% parent set %{_rank}%"
+
+        # Если донат — сохраняем в переменной
+        if {_isDonate} is true:
+            set {donate.rank::%arg-1%} to {_rank}
+
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &aУспешно! &fИгроку &e%arg-1% &fвыдан ранг %getFormattedRank({_rank})%&f!" to player
+        send "" to player
+
+# ======================================================
+# /ungrant - Снятие ранга с игрока
+# ======================================================
+command /ungrant [<text>] [<text>]:
+    aliases: /ungrand
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            showGrantHelp(player)
+            showOnlinePlayers(player)
+            stop
+
+        set {_rank} to arg-2
+        set {_isDonate} to false
+
+        if {_rank} is set:
+            if {_rank} is "moder" or "moderator" or "m.moder" or "mmoder" or "jr.moder" or "jrmoder":
+                set {_rank} to "m.moder"
+                set {_display} to "JR.MODER"
+            else if {_rank} is "smoder" or "s.moder" or "smoderator" or "sr.moder" or "srmoder":
+                set {_rank} to "s.moder"
+                set {_display} to "SR.MODER"
+            else if {_rank} is "owner":
+                set {_rank} to "owner"
+                set {_display} to "OWNER"
+            else if {_rank} is "vip" or "donator" or "donor":
+                set {_rank} to "vip"
+                set {_display} to "VIP"
+                set {_isDonate} to true
+            else if {_rank} is "helper":
+                set {_rank} to "helper"
+                set {_display} to "HELPER"
+                set {_isDonate} to true
+            else if {_rank} is "support" or "techsupport" or "tech":
+                set {_rank} to "support"
+                set {_display} to "SUPPORT"
+                set {_isDonate} to false
+            else if {_rank} is "supporter":
+                set {_rank} to "supporter"
+                set {_display} to "SUPPORTER"
+                set {_isDonate} to true
+            else if {_rank} is "media":
+                set {_rank} to "media"
+                set {_display} to "MEDIA"
+                set {_isDonate} to true
+            else:
+                send "" to player
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &cНедопустимый ранг: &e%arg-2%" to player
+                showGrantHelp(player)
+                stop
+
+            execute console command "lp user %arg-1% parent remove %{_rank}%"
+            execute console command "lp user %arg-1% parent set default"
+
+            # Очищаем запись доната если это донат-ранг
+            if {_isDonate} is true:
+                delete {donate.rank::%arg-1%}
+
+            send "" to player
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &fУ игрока &e%arg-1% &fснят ранг %getFormattedRank({_rank})%&f!" to player
+            send "" to player
+        else:
+            # Без аргумента — сбрасываем всё до default
+            execute console command "lp user %arg-1% parent set default"
+            delete {donate.rank::%arg-1%}
+            send "" to player
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &8| &fВсе ранги игрока &e%arg-1% &fбыли сняты (сброс до &7default&f)!" to player
+            send "" to player
+
+# ======================================================
+# Автодополнение (Tab Completion)
+# ======================================================
+on tab complete of "/grant":
+    set tab completions for position 1 to all players
+    set tab completions for position 2 to "owner", "s.moder", "m.moder", "support", "vip", "helper", "supporter" and "media"
+
+on tab complete of "/ungrant" or "/ungrand":
+    set tab completions for position 1 to all players
+    set tab completions for position 2 to "owner", "s.moder", "m.moder", "support", "vip", "helper", "supporter" and "media"
+

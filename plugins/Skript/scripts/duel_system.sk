@@ -1,0 +1,129 @@
+# ======================================================
+# DUEL SYSTEM (FABLECRAFT)
+# ======================================================
+
+options:
+    arena_pos1: 1000, 100, 1000 in world "world"
+    arena_pos2: 1050, 100, 1000 in world "world"
+    spawn: 0, 100, 0 in world "world"
+# Функция начала дуэли с прогрузкой
+function startDuel(p1: player, p2: player):
+    execute console command "chunky world 1000,1000 100"
+    send "&e[Duel] Прогрузка арены..." to {_p1} and {_p2}
+    wait 2 seconds
+
+    teleport {_p1} to {arena_pos1}
+    teleport {_p2} to {arena_pos2}
+
+    # Заморозка и цикл удержания
+    set {_start} to now
+    while difference between {_start} and now is less than 5 seconds:
+        teleport {_p1} to {arena_pos1}
+        teleport {_p2} to {arena_pos2}
+        wait 2 ticks
+
+    # Отсчет
+    send title "&e3" to {_p1} and {_p2} for 1 second
+    wait 1 second
+    send title "&e2" to {_p1} and {_p2} for 1 second
+    wait 1 second
+    send title "&e1" to {_p1} and {_p2} for 1 second
+    wait 1 second
+
+    send title "&aНАЧАЛИ!" to {_p1} and {_p2} for 1 second
+    set {in_duel::%{_p1}%} to {_p2}
+    set {in_duel::%{_p2}%} to {_p1}
+
+# Убрал 'on any move'
+
+command /duel [<text>] [<player>]:
+    trigger:
+        if arg-1 is not set:
+            send "&e[Duel] Использование: /duel <ник> | /duel search | /duel cancel" to player
+            stop
+
+        if arg-1 is "search":
+            if {duel.searching::%player%} is set:
+                send "&c[Duel] Вы уже ищете дуэль!" to player
+                stop
+            set {duel.searching::%player%} to now
+            send "&a[Duel] Поиск дуэли начат..." to player
+            loop {duel.searching::*}:
+                if loop-index is not player's name:
+                    set {_opponent} to loop-index parsed as player
+                    remove loop-index from {duel.searching::*}
+                    remove player from {duel.searching::*}
+                    send "&a[Duel] Дуэль найдена! Противник: %{_opponent}%" to player
+                    send "&a[Duel] Дуэль найдена! Противник: %player%" to {_opponent}
+                    startDuel(player, {_opponent})
+                    stop
+            wait 1 minute
+            if {duel.searching::%player%} is set:
+                delete {duel.searching::%player%}
+                send "&c[Duel] Не удалось найти дуэль. Поиск отменен." to player
+            stop
+
+        if arg-1 is "cancel":
+            if {duel.searching::%player%} is not set:
+                send "&c[Duel] Вы не ищете дуэль!" to player
+                stop
+            delete {duel.searching::%player%}
+            send "&c[Duel] Поиск отменен." to player
+            stop
+
+        if arg-2 is set:
+            if arg-2 is player:
+                send "&c[Duel] Нельзя вызвать самого себя!" to player
+                stop
+            if {duel.request::%arg-2%} is set:
+                send "&c[Duel] У игрока уже есть активный запрос!" to player
+                stop
+            
+            set {duel.request::%arg-2%} to player
+            
+            # Нативный tellraw для кнопок
+            set {_json} to "[ "" "", { ""text"": ""[Принять]"", ""color"": ""green"", ""clickEvent"": { ""action"": ""run_command"", ""value"": ""/duel accept %player%"" } }, { ""text"": ""  [Отклонить]"", ""color"": ""red"", ""clickEvent"": { ""action"": ""run_command"", ""value"": ""/duel decline %player%"" } } ]"
+            execute console command "tellraw %arg-2% %{_json}%"
+            send "&e[Duel] Запрос на дуэль отправлен %arg-2%!" to player
+            
+            wait 2 minutes
+            if {duel.request::%arg-2%} is player:
+                delete {duel.request::%arg-2%}
+                send "&c[Duel] Ваш запрос на дуэль к %arg-2% истек." to player
+                send "&c[Duel] Запрос на дуэль от %player% истек." to arg-2
+            stop
+
+        if arg-1 is "accept":
+            if arg-2 is not set:
+                send "&c[Duel] Укажите ник: /duel accept <ник>" to player
+                stop
+            if {duel.request::%player%} is not arg-2:
+                send "&c[Duel] У вас нет запроса от этого игрока!" to player
+                stop
+            
+            delete {duel.request::%player%}
+            send "&a[Duel] Вы приняли вызов от %arg-2%!" to player
+            send "&a[Duel] Игрок %player% принял ваш вызов!" to arg-2
+            startDuel(player, arg-2)
+
+        if arg-1 is "decline":
+            if arg-2 is not set:
+                send "&c[Duel] Укажите ник: /duel decline <ник>" to player
+                stop
+            if {duel.request::%player%} is not arg-2:
+                send "&c[Duel] У вас нет запроса от этого игрока!" to player
+                stop
+            delete {duel.request::%player%}
+            send "&c[Duel] Вы отклонили вызов от %arg-2%!" to player
+            send "&c[Duel] Игрок %player% отклонил ваш вызов!" to arg-2
+
+on death:
+    if victim is a player:
+        if {in_duel::%victim%} is set:
+            set {_winner} to {in_duel::%victim%}
+            send "&a[Duel] Вы выиграли дуэль!" to {_winner}
+            send "&c[Duel] Вы проиграли дуэль. Удача в следующий раз!" to victim
+            teleport victim to {spawn}
+            teleport {_winner} to {spawn}
+            delete {in_duel::%victim%}
+            delete {in_duel::%{_winner}%}

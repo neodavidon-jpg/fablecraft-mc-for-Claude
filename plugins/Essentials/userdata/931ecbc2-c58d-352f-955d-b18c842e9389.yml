@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784884886035
+  login: 1784884640467
+money: '0'
+last-account-name: PCJ600
+lastlocation:
+  world: 6e2fcbb0-0908-4bb7-ba9b-7b47c2cede57
+  world-name: world
+  x: 1514.1090795058726
+  y: 66.7915659427007
+  z: -451.04871494244685
+  yaw: -85.74969482421875
+  pitch: 25.599437713623047
+logoutlocation:
+  world: 6e2fcbb0-0908-4bb7-ba9b-7b47c2cede57
+  world-name: world
+  x: 1514.1090795058726
+  y: 66.7915659427007
+  z: -451.04871494244685
+  yaw: -85.74969482421875
+  pitch: 25.599437713623047

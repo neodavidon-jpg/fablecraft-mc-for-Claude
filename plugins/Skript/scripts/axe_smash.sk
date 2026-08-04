@@ -1,0 +1,47 @@
+# ============================================================
+# Mace-Style Axe Heavy Smash (1.21.x Paper)
+# Requires: Skript
+# ============================================================
+
+on damage:
+    # Проверяем, что атакующий — игрок
+    attacker is a player
+    
+    # Проверяем, что в руках любой топор
+    if attacker's tool is wooden axe, stone axe, iron axe, golden axe, diamond axe or netherite axe:
+        
+        # Получаем высоту падения атакующего
+        set {_fall} to attacker's fall distance
+        
+        # Удар срабатывает только если игрок летит вниз хотя бы с 1.5 блоков
+        if {_fall} >= 1.5:
+            
+            # Настройка множителя: +2.5 урона (1.25 сердца) за каждый метр падения
+            set {_extraDamage} to {_fall} * 2.5
+            
+            # Добавляем урон к атаке
+            add {_extraDamage} to damage
+            
+            # Отменяем урон от падения для самого игрока
+            set {cancelFallDamage::%uuid of attacker%} to true
+            set attacker's fall distance to 0
+            
+            # Звуковые эффекты 1.21 (булава)
+            play sound "entity.mace.smash_ground" with volume 1.5 and pitch 0.9 at victim
+            play sound "entity.zombie.attack_iron_door" with volume 0.5 and pitch 1.5 at victim
+            
+            # Ванильные партиклы Skript (работают без консоли и сообщений в чат)
+            show 15 crit particles at location 1 block above victim
+            show 1 explosion particles at location of victim
+            
+            # Выводим информацию в Actionbar
+            set {_fallRounded} to round({_fall})
+            set {_damageRounded} to round({_extraDamage})
+            send action bar "&c💥 ТЯЖЁЛЫЙ УДАР! &f+%{_damageRounded}% &cурона &7(Высота: %{_fallRounded}%м)" to attacker
+
+# Отмена урона от падения для нападавшего
+on damage of player:
+    damage cause is fall
+    if {cancelFallDamage::%uuid of victim%} is set:
+        cancel event
+        delete {cancelFallDamage::%uuid of victim%}

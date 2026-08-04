@@ -1,0 +1,90 @@
+# ======================================================
+# HARPOON SYSTEM (FABLE SMP)
+# ======================================================
+
+# Command to get the Harpoon (for Admins)
+command /harpoon:
+    permission: op
+    trigger:
+        give 1 fishing rod named "&6&lГарпун" with lore "&7Позволяет взбираться по стенам" and "&7и притягивать к себе сущностей." and "" and "&dПерезарядка: &e3 сек." to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fВы получили &6Гарпун&f!" to player
+
+# Capture when the player throws the fishing hook
+on shoot:
+    if shooter is a player:
+        if name of shooter's tool is "&6&lГарпун":
+            set metadata value "harpoon_hook" of shooter to projectile
+
+# Freeze the hook when it hits a block (making it stick to walls instead of falling)
+on projectile hit:
+    if "%projectile%" contains "fish" or "hook" or "bobber":
+        set {_shooter} to shooter
+        if {_shooter} is a player:
+            if name of {_shooter}'s tool is "&6&lГарпун":
+                # Cancel gravity immediately
+                set gravity of projectile to false
+                set {_hitLoc} to location of projectile
+                
+                # Periodically teleport the hook back to the hit spot to keep it completely frozen
+                loop 100 times:
+                    if projectile is alive:
+                        teleport projectile to {_hitLoc}
+                        set velocity of projectile to new vector 0, 0, 0
+                        wait 2 ticks
+                    else:
+                        stop loop
+
+# Capture when the player reels in
+on right click:
+    if name of player's tool is "&6&lГарпун":
+        set {_hook} to metadata value "harpoon_hook" of player
+        if {_hook} is set:
+            if {_hook} is alive:
+                # Check cooldown
+                if {harpoon.cooldown::%uuid of player%} is set:
+                    if difference between now and {harpoon.cooldown::%uuid of player%} is less than 3 seconds:
+                        set {_diff} to difference between 3 seconds and difference between now and {harpoon.cooldown::%uuid of player%}
+                        set {_sec} to round({_diff} / 1 second)
+                        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cГарпун перезаряжается! Подождите %{_sec}% сек." to player
+                        cancel event
+                        stop
+                
+                # Check if hook is attached to a block
+                set {_nearBlock} to false
+                loop blocks in radius 1.5 of {_hook}:
+                    if loop-block is not air or water or lava:
+                        set {_nearBlock} to true
+                        stop loop
+                
+                if {_nearBlock} is true:
+                    # CLIMBING MODE
+                    set {_v} to vector between player and {_hook}
+                    set vector length of {_v} to 1.1
+                    set y of {_v} to y of {_v} + 0.2
+                    set velocity of player to {_v}
+                    
+                    play sound "entity.leash_knot.break" with volume 1 and pitch 1.2 to player
+                    play sound "entity.arrow.shoot" with volume 0.8 and pitch 0.8 to player
+                    
+                    set {harpoon.cooldown::%uuid of player%} to now
+                    delete metadata value "harpoon_hook" of player
+                    stop
+                
+                # PULL ENTITY MODE (if hook is near an entity)
+                loop entities in radius 2.0 of {_hook}:
+                    if loop-entity is not player:
+                        set {_v} to vector between loop-entity and player
+                        set vector length of {_v} to 1.1
+                        set velocity of loop-entity to {_v}
+                        
+                        play sound "entity.leash_knot.tie" with volume 1 and pitch 1 to player
+                        play sound "entity.item.pickup" with volume 1 and pitch 0.5 to player
+                        
+                        set {harpoon.cooldown::%uuid of player%} to now
+                        delete metadata value "harpoon_hook" of player
+                        stop
+                
+                # Clean up if nothing was hit
+                delete metadata value "harpoon_hook" of player
+            else:
+                delete metadata value "harpoon_hook" of player

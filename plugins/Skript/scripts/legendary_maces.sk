@@ -1,0 +1,232 @@
+# ==========================================
+# Команды выдачи
+# ==========================================
+
+command /emerald_mace:
+    permission: fablecraft.admin
+    permission message: &cУ вас нет прав!
+    trigger:
+        set {_item} to 1 mace
+        enchant {_item} with wind burst 3
+        enchant {_item} with breach 4
+        add hide enchantments to item flags of {_item}
+        add nbt compound from "{""minecraft:item_model"":""minecraft:emerald_mace"",""minecraft:unbreakable"":{}}" to nbt of {_item}
+        set name of {_item} to "&x&5&5&F&F&5&5ᴇ&x&4&D&F&C&6&1ᴍ&x&4&4&F&A&6&Dᴇ&x&3&C&F&7&7&Aʀ&x&3&3&F&5&8&6ᴀ&x&2&B&F&2&9&2ʟ&x&2&2&E&F&9&Fᴅ &x&1&1&E&9&B&8ᴍ&x&0&9&E&7&C&4ᴀ&x&0&0&E&4&D&1ᴄ&x&0&0&E&1&D&Dᴇ"
+        set line 1 of lore of {_item} to "&5Unbreakable"
+        give player {_item}
+        send "&a[FableCraft] &fВы получили &aEmerald Mace&f!" to player
+
+command /crimson_mace:
+    permission: fablecraft.admin
+    permission message: &cУ вас нет прав!
+    trigger:
+        set {_item} to 1 mace
+        enchant {_item} with wind burst 3
+        enchant {_item} with breach 4
+        add hide enchantments to item flags of {_item}
+        add nbt compound from "{""minecraft:item_model"":""minecraft:crimson_mace"",""minecraft:unbreakable"":{}}" to nbt of {_item}
+        set name of {_item} to "&x&F&F&5&5&5&5ᴄ&x&F&8&4&D&4&Dʀ&x&F&2&4&4&4&4ɪ&x&E&B&3&C&3&Cᴍ&x&E&5&3&3&3&3s&x&D&E&2&B&2&Bᴏ&x&D&1&1&A&1&Aɴ &x&C&4&0&9&0&9ᴍ&x&B&D&0&0&0&0ᴀ&x&B&7&0&0&0&0ᴄ&x&B&0&0&0&0&0ᴇ"
+        set line 1 of lore of {_item} to "&5Unbreakable"
+        give player {_item}
+        send "&a[FableCraft] &fВы получили &cCrimson Mace&f!" to player
+
+# ==========================================
+# Пассивные эффекты при удерживании в любой руке
+# ==========================================
+
+every 1 second:
+    loop all players:
+        set {_nbt1} to nbt of loop-player's held item
+        set {_nbt2} to nbt of loop-player's offhand item
+        
+        # Emerald Mace: Скидки жителей (скрыто)
+        if "%{_nbt1}%%{_nbt2}%" contains "emerald_mace":
+            execute console command "effect give %loop-player% hero_of_the_village 2 4 true"
+            
+        # Crimson Mace: Огнестойкость (скрыто)
+        if "%{_nbt1}%%{_nbt2}%" contains "crimson_mace":
+            execute console command "effect give %loop-player% fire_resistance 2 0 true"
+
+# ==========================================
+# Полный иммунитет к урону от падения для Crimson Mace
+# ==========================================
+
+on damage of player:
+    damage cause is fall
+    set {_nbt1} to nbt of victim's held item
+    set {_nbt2} to nbt of victim's offhand item
+    if "%{_nbt1}%%{_nbt2}%" contains "crimson_mace":
+        cancel event
+
+# ==========================================
+# Способности на Shift + ПКМ
+# ==========================================
+
+on right click:
+    player is sneaking
+    set {_item} to player's held item
+    set {_nbt} to nbt of {_item}
+
+    # --- Emerald Mace: Подброс вверх ---
+    if "%{_nbt}%" contains "emerald_mace":
+        cancel event
+        
+        set {_waited} to difference between {cooldown::emerald::%player's uuid%} and now
+        if {_waited} is less than 10 seconds:
+            set {_sec} to round(10 - ({_waited}'s seconds))
+            send action bar "&c&lСпособность перезаряжается: &e%{_sec}% сек." to player
+            stop
+
+        set {cooldown::emerald::%player's uuid%} to now
+        send action bar "&a&lСпособность использована!" to player
+
+        make 60 happy_villager at player's location with force
+        make 50 totem_of_undying at player's location with force
+        play sound "entity.wind_charge.throw" at volume 1.5 and pitch 0.8 to player
+        play sound "block.emerald_block.break" at volume 1 and pitch 1.2 to player
+
+        push player upward at speed 1.4
+
+    # --- Crimson Mace: Рывок вперед ---
+    else if "%{_nbt}%" contains "crimson_mace":
+        cancel event
+
+        set {_waited} to difference between {cooldown::crimson::%player's uuid%} and now
+        if {_waited} is less than 10 seconds:
+            set {_sec} to round(10 - ({_waited}'s seconds))
+            send action bar "&c&lСпособность перезаряжается: &e%{_sec}% сек." to player
+            stop
+
+        set {cooldown::crimson::%player's uuid%} to now
+        send action bar "&c&lСпособность использована!" to player
+
+        make 60 crimson_spore at player's location with force
+        make 35 lava at player's location with force
+        play sound "entity.ender_dragon.growl" at volume 1 and pitch 1.5 to player
+
+        push player in direction of player at speed 1.8
+
+# ==========================================
+# Эффекты при ударе и Падение с высоты
+# ==========================================
+
+on damage:
+    attacker is a player
+    set {_item} to attacker's held item
+    set {_nbt} to nbt of {_item}
+    set {_fall} to attacker's fall distance
+
+    # ------------------------------------------
+    # 1. EMERALD MACE
+    # ------------------------------------------
+    if "%{_nbt}%" contains "emerald_mace":
+        
+        # Сносит 50% прочности щита (168 урона из 336 максимума)
+        if victim is a player:
+            if victim is blocking:
+                play sound "entity.item.break" at volume 1.5 and pitch 0.8 to victim
+                make 25 happy_villager at victim's location with force
+                
+                if victim's held item is shield:
+                    damage victim's held item by 168
+                else if victim's offhand item is shield:
+                    damage victim's offhand item by 168
+
+        if {_fall} is greater than or equal to 2:
+            set {_loc} to location 0.2 meters above victim's location
+            
+            if {_fall} is greater than or equal to 25:
+                increase damage by 25
+                play sound "item.mace.smash_ground_heavy" at volume 3 and pitch 0.8 to attacker
+                play sound "entity.generic.explode" at volume 2 and pitch 0.5 to attacker
+                make 300 happy_villager at {_loc} with force
+                make 250 totem_of_undying at {_loc} with force
+                
+                loop all entities in radius 6 around victim's location:
+                    loop-entity is not attacker
+                    push loop-entity upward at speed 1.2
+
+            else if {_fall} is greater than or equal to 15:
+                increase damage by 10
+                play sound "item.mace.smash_ground_heavy" at volume 2 and pitch 1.0 to attacker
+                play sound "block.anvil.land" at volume 1.5 and pitch 0.5 to attacker
+                make 150 happy_villager at {_loc} with force
+                make 100 totem_of_undying at {_loc} with force
+
+            else:
+                play sound "item.mace.smash_ground" at volume 1.8 and pitch 1.0 to attacker
+                play sound "entity.wind_charge.wind_burst" at volume 1.5 and pitch 1.2 to attacker
+                make 70 happy_villager at {_loc} with force
+                make 60 totem_of_undying at {_loc} with force
+
+            loop all entities in radius 5 around victim's location:
+                loop-entity is not attacker
+                apply slowness 5 to loop-entity for 2 seconds
+
+        set attacker's fall distance to 0
+
+    # ------------------------------------------
+    # 2. CRIMSON MACE
+    # ------------------------------------------
+    else if "%{_nbt}%" contains "crimson_mace":
+
+        # ПОЛНОЕ УНИЧТОЖЕНИЕ ЩИТА + ПРОБИТИЕ ИГРОКА
+        if victim is a player:
+            if victim is blocking:
+                if victim's held item is shield:
+                    set victim's held item to air
+                else if victim's offhand item is shield:
+                    set victim's offhand item to air
+                
+                play sound "item.shield.break" at volume 2 and pitch 0.5 to victim
+                make 35 crit at victim's location with force
+                make 25 lava at victim's location with force
+                
+                damage victim by 4 hearts
+
+        if {_fall} is greater than or equal to 2:
+            set {_loc} to location 0.2 meters above victim's location
+            
+            # --- РАЗРЫВАЮЩИЙ УДАР ОТ 25 БЛОКОВ (Адская воронка) ---
+            if {_fall} is greater than or equal to 25:
+                increase damage by 25
+                play sound "item.mace.smash_ground_heavy" at volume 3 and pitch 0.7 to attacker
+                play sound "entity.ender_dragon.growl" at volume 2 and pitch 0.8 to attacker
+                play sound "entity.generic.explode" at volume 2.5 and pitch 0.5 to attacker
+                make 300 crimson_spore at {_loc} with force
+                make 200 lava at {_loc} with force
+                heal attacker by 5 hearts
+
+                # Притягиваем всех врагов вокруге и поджигаем
+                loop all entities in radius 7 around victim's location:
+                    loop-entity is not attacker
+                    ignite loop-entity for 8 seconds
+                    apply wither 3 to loop-entity for 5 seconds
+                    set {_dir} to vector between loop-entity's location and victim's location
+                    push loop-entity {_dir} at speed 1.5
+
+            # --- СОЧНЫЙ УДАР ОТ 15 БЛОКОВ ---
+            else if {_fall} is greater than or equal to 15:
+                increase damage by 10
+                play sound "item.mace.smash_ground_heavy" at volume 2 and pitch 0.9 to attacker
+                play sound "entity.dragon_fireball.explode" at volume 1.5 and pitch 0.8 to attacker
+                make 150 crimson_spore at {_loc} with force
+                make 100 lava at {_loc} with force
+                heal attacker by 3 hearts
+
+                loop all entities in radius 5 around victim's location:
+                    loop-entity is not attacker
+                    ignite loop-entity for 5 seconds
+                    apply wither 2 to loop-entity for 4 seconds
+
+            # --- БАЗОВЫЙ SMASH-УДАР ОТ 2 БЛОКОВ ---
+            else:
+                play sound "item.mace.smash_ground" at volume 1.8 and pitch 0.8 to attacker
+                make 70 crimson_spore at {_loc} with force
+                make 45 lava at {_loc} with force
+                
+                chance of 30%:
+                    apply wither 1 to victim for 3 seconds
+                    heal attacker by 1 heart
+
+        set attacker's fall distance to 0

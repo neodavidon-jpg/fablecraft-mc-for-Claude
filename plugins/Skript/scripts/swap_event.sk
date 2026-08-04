@@ -1,0 +1,166 @@
+# ==========================================
+# SWAP EVENT SCRIPT (Minecraft 1.21.x)
+# Зависимости: Skript
+# ==========================================
+
+on load:
+    if {swap::settings::interval} is not set:
+        set {swap::settings::interval} to 30
+    if {swap::settings::sound::tick} is not set:
+        set {swap::settings::sound::tick} to "block.note_block.pling"
+    if {swap::settings::sound::teleport} is not set:
+        set {swap::settings::sound::teleport} to "entity.enderman.teleport"
+    if {swap::settings::sound::countdown} is not set:
+        set {swap::settings::sound::countdown} to "entity.experience_orb.pickup"
+    if {swap::settings::particle::tick} is not set:
+        set {swap::settings::particle::tick} to "sonic_boom"
+    if {swap::settings::particle::teleport} is not set:
+        set {swap::settings::particle::teleport} to "portal"
+    
+    set {swap::active} to false
+    set {swap::timer} to {swap::settings::interval}
+
+# Основной таймер ивента
+every 1 second:
+    if {swap::active} is true:
+        set {_online_participants::*} to getOnlineParticipants()
+        if size of {_online_participants::*} >= 2:
+            remove 1 from {swap::timer}
+            
+            if {swap::timer} is 3, 2 or 1:
+                send action bar "&c&lСВАП ЧЕРЕЗ: &e&l%{swap::timer}%..." to all players
+                play sound "%{swap::settings::sound::countdown}%" with volume 1 and pitch 1.5 to all players
+                loop {_online_participants::*}:
+                    set {_loc} to location of loop-value
+                    execute console command "execute in %world of {_loc}% run particle %{swap::settings::particle::tick}% %x-coord of {_loc}% %y-coord of {_loc} + 1% %z-coord of {_loc}% 0.2 0.5 0.2 0.05 5 force"
+                    
+            else if {swap::timer} > 3:
+                send action bar "&aДо следующего свапа: &e%{swap::timer}% сек." to all players
+                
+            else if {swap::timer} <= 0:
+                send action bar "&6&lМЕСТА ИЗМЕНЕНЫ!" to all players
+                triggerSwap()
+                set {swap::timer} to {swap::settings::interval}
+        else:
+            send action bar "&cНужно минимум 2 участника в сети для свапа!" to all players
+
+# Функция получения онлайн участников
+function getOnlineParticipants() :: players:
+    delete {_targets::*}
+    loop {swap::participants::*}:
+        if loop-value is online:
+            add loop-value to {_targets::*}
+    return {_targets::*}
+
+# Функция перемешивания всех игроков (Fisher-Yates shuffle)
+function triggerSwap():
+    set {_players::*} to getOnlineParticipants()
+    set {_count} to size of {_players::*}
+    if {_count} < 2:
+        stop
+    
+    # Шаг 1: Сохраняем ВСЕ локации до любых телепортаций
+    loop {_players::*}:
+        set {_locations::%loop-index%} to location of loop-value
+        play sound "%{swap::settings::sound::teleport}%" with volume 1 and pitch 0.5 to loop-value
+        set {_l} to {_locations::%loop-index%}
+        execute console command "execute in %world of {_l}% run particle %{swap::settings::particle::teleport}% %x-coord of {_l}% %y-coord of {_l} + 1% %z-coord of {_l}% 0.5 1.0 0.5 0.1 20 force"
+    
+    # Шаг 2: Fisher-Yates shuffle локаций (гарантируем что никто не остаётся на месте при count=2)
+    set {_i} to {_count}
+    while {_i} > 1:
+        set {_j} to random integer between 1 and {_i}
+        set {_tmp} to {_locations::%{_i}%}
+        set {_locations::%{_i}%} to {_locations::%{_j}%}
+        set {_locations::%{_j}%} to {_tmp}
+        remove 1 from {_i}
+    
+    # Шаг 3: Если 2 игрока и обе позиции совпали (защита от identity shuffle) — принудительно меняем
+    if {_count} is 2:
+        if {_locations::1} is {_locations::2}:
+            set {_tmp} to {_locations::1}
+            set {_locations::1} to {_locations::2}
+            set {_locations::2} to {_tmp}
+    
+    # Шаг 4: Телепортируем каждого игрока на его НОВУЮ позицию
+    loop {_count} times:
+        set {_p} to {_players::%loop-number%}
+        set {_target_loc} to {_locations::%loop-number%}
+        load chunk at {_target_loc}
+        teleport {_p} to {_target_loc}
+        play sound "%{swap::settings::sound::teleport}%" with volume 1 and pitch 1.5 to {_p}
+        set {_l} to {_target_loc}
+        execute console command "execute in %world of {_l}% run particle %{swap::settings::particle::teleport}% %x-coord of {_l}% %y-coord of {_l} + 1% %z-coord of {_l}% 0.5 1.0 0.5 0.1 30 force"
+        send "&6&l[Свап] &fВы поменялись местами!" to {_p}
+    
+    # Чистим временные переменные
+    delete {_locations::*}
+    delete {_players::*}
+
+
+# Управление ивентом через команды
+command /swapevent [<text>] [<text>] [<text>]:
+    permission: op
+    permission message: &cУ вас нет прав!
+    trigger:
+        if arg 1 is not set:
+            send "&6=== &eСвап Эвент &6===" to player
+            send "&e/swapevent status &7- Статус" to player
+            send "&e/swapevent toggle &7- Вкл/выкл" to player
+            send "&e/swapevent add <игрок> &7- Добавить" to player
+            send "&e/swapevent remove <игрок> &7- Удалить" to player
+            send "&e/swapevent list &7- Список участников" to player
+            send "&e/swapevent clear &7- Очистить список" to player
+            send "&e/swapevent setinterval <сек> &7- Интервал" to player
+            stop
+            
+        if arg 1 is "status":
+            send "&6=== &eНастройки Свап Эвента &6===" to player
+            if {swap::active} is true:
+                send "&7Статус: &aАктивен" to player
+            else:
+                send "&7Статус: &cОтключен" to player
+            send "&7Участники: &f%size of {swap::participants::*}%" to player
+            stop
+            
+        if arg 1 is "toggle":
+            if {swap::active} is true:
+                set {swap::active} to false
+                send "&cЭвент выключен!" to player
+            else:
+                set {swap::active} to true
+                send "&aЭвент включен!" to player
+            stop
+            
+        if arg 1 is "add":
+            set {_p} to arg 2 parsed as player
+            if {_p} is not set:
+                send "&cИгрок не найден!" to player
+                stop
+            add {_p} to {swap::participants::*}
+            send "&aДобавлен." to player
+            stop
+            
+        if arg 1 is "remove":
+            set {_p} to arg 2 parsed as player
+            remove {_p} from {swap::participants::*}
+            send "&aУдален." to player
+            stop
+
+        if arg 1 is "list":
+            send "&eУчастники: &f%{swap::participants::*}%" to player
+            stop
+
+        if arg 1 is "clear":
+            delete {swap::participants::*}
+            send "&aСписок очищен." to player
+            stop
+            
+        if arg 1 is "setinterval":
+            set {_val} to arg 2 parsed as integer
+            if {_val} < 5:
+                send "&cМинимум 5 сек!" to player
+                stop
+            set {swap::settings::interval} to {_val}
+            send "&aИнтервал: &e%{_val}% сек.!" to player
+            stop

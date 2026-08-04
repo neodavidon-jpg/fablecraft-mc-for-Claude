@@ -1,0 +1,43 @@
+﻿# ==========================================
+# AFK SYSTEM
+# ==========================================
+
+# Проверка движения каждые 5 секунд
+every 5 seconds:
+    loop all players:
+        # Запоминаем текущую позицию
+        set {_current_loc} to location of loop-player
+        
+        # Если позиция игрока изменилась по сравнению с последней сохраненной
+        if {_current_loc} is not {afk::last_loc::%loop-player%}:
+            # И если он был в АФК
+            if {afk::is_afk::%loop-player%} is true:
+                set {afk::is_afk::%loop-player%} to false
+                send "&7Вы вышли из режима AFK." to loop-player
+            
+            # Обновляем последнюю позицию
+            set {afk::last_loc::%loop-player%} to {_current_loc}
+            set {afk::idle_time::%loop-player%} to 0
+        else:
+            # Если позиция не изменилась, увеличиваем счетчик "бездействия"
+            add 5 to {afk::idle_time::%loop-player%}
+            
+            # Если прошло 60 секунд (1 минута) и он еще не АФК
+            if {afk::idle_time::%loop-player%} >= 60:
+                if {afk::is_afk::%loop-player%} is not true:
+                    set {afk::is_afk::%loop-player%} to true
+                    send "&7Вы вошли в режим AFK." to loop-player
+
+# Сброс при входе
+on join:
+    set {afk::last_loc::%player%} to location of player
+    set {afk::idle_time::%player%} to 0
+    set {afk::is_afk::%player%} to false
+
+# Принудительный сброс при движении
+on player move:
+    if {afk::is_afk::%player%} is true:
+        set {afk::is_afk::%player%} to false
+        set {afk::idle_time::%player%} to 0
+        set {afk::last_loc::%player%} to location of player
+        send "&7Вы вышли из режима AFK." to player

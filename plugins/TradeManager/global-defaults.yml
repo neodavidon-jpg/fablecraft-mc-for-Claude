@@ -1,0 +1,39 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | for permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+Custom-Trades: # These are the default values when creating a new custom trade.
+  Default-Value:
+    Weight: 25
+    Maxstock: 5
+    Cooldown: 0
+    Level: NOVICE
+    Experience: 0
+    Limit: 0
+    Restock-Cooldown: 0
+    Biome: ALL
+    Weather: ANY
+    TimeOfDay: ANY
+  Vault:
+    Item: PAPER
+    Name: MONEY
+    Symbol: $
+
+Vanilla-Trades: # Leaving a setting at '0' will make it behave like normal. Trades specified in vanilla-override config will overwrite these.
+  Default-Value:
+    Maxstock: 0
+    Cooldown: 0 # Cooldown amount in seconds.
+    Minimum-Cost: 0
+    Price-Multiplier: 0
+    Experience: 0
+    Per-Player-Limit: 0
+    Restock-Cooldown: 0
+    Biome: ALL
+    Weather: ANY
+    TimeOfDay: ANY
+    Player-Max-Uses: 0
+    Player-Max-Uses-Timer: 600
+    Custom-Currency: EMERALD
+
+Villager-Settings:
+  Vanilla-Override-Buffer: 5 # Cooldown (seconds) between Villager Interaction where Vanilla Override settings are checked/applied.

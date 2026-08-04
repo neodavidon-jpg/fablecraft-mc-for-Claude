@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 26.115.61.34
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1783313712149
+  login: 1783311847622
+money: '0'
+last-account-name: direzer
+logoutlocation:
+  world: 5a380610-b70e-4045-93b9-eecb4e3e49b2
+  world-name: world
+  x: -69.51205965126847
+  y: 83.0
+  z: 1962.3140186292735
+  yaw: -7.297597885131836
+  pitch: -0.5999664068222046

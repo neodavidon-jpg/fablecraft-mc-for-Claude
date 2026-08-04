@@ -1,0 +1,21 @@
+on join:
+    set {spawnimmune::%uuid of player%} to true
+    
+    # Если игрок заспавнился внутри блока (в земле)
+    if block at location of player is not air:
+        if block at location of player is solid:
+            set {_highest} to highest solid block at location of player
+            teleport player to location of block above {_highest}
+            send "&a[Безопасный спавн] Вы застряли в блоке, поэтому мы телепортировали вас на поверхность!" to player
+            
+on damage:
+    if victim is a player:
+        if {spawnimmune::%uuid of victim%} is set:
+            if victim's gamemode is survival:
+                cancel event
+
+command /fixdamage:
+    permission: op
+    trigger:
+        delete {spawnimmune::*}
+        send "&aВсе иммунитеты от спавна очищены!" to player

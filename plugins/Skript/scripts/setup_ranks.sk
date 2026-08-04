@@ -1,0 +1,200 @@
+# ======================================================
+# LUCKPERMS RANKS SETUP (FABLECRAFT)
+# ======================================================
+
+on load:
+    # Delete obsolete groups if they exist
+    execute console command "lp deletegroup moderator"
+    execute console command "lp deletegroup smoderator"
+    
+    # ==================================================
+    # 1. OWNER — Wildcard (все права)
+    # ==================================================
+    execute console command "lp creategroup owner"
+    execute console command "lp group owner setweight 100"
+    execute console command "lp group owner meta setprefix ""<gradient:#b91c1c:#f97316>&lᴏᴡɴᴇʀ</gradient> &8| &f"""
+    execute console command "lp group owner permission set * true"
+    execute console command "lp group owner permission set essentials.ban.exempt true"
+    execute console command "lp group owner permission set essentials.mute.exempt true"
+    execute console command "lp group owner permission set essentials.kick.exempt true"
+    execute console command "lp group owner permission set essentials.gamemode.* true"
+    execute console command "lp group owner permission set minecraft.command.gamemode true"
+    execute console command "lp group owner permission set bukkit.command.gamemode true"
+    
+    # ==================================================
+    # 2. HELPER — Наследует SR.MODER
+    # ==================================================
+    execute console command "lp creategroup helper"
+    execute console command "lp group helper setweight 95"
+    execute console command "lp group helper meta setprefix ""<gradient:#00008B:#0000FF>&lʜᴇʟᴘᴇʀ</gradient> &8| &f"""
+    execute console command "lp group helper permission clear"
+    execute console command "lp group helper parent add s.moder"
+
+    # ==================================================
+    # 3. SUPPORT — Наследует JR.MODER + GAMEMODE
+    # ==================================================
+    execute console command "lp creategroup support"
+    execute console command "lp group support setweight 92"
+    execute console command "lp group support meta setprefix ""<gradient:#b91c1c:#f97316>&lsᴜᴘᴘᴏʀᴛ</gradient> &8| &f"""
+    execute console command "lp group support permission clear"
+    execute console command "lp group support parent add m.moder"
+    execute console command "lp group support permission set essentials.gamemode.spectator true"
+    execute console command "lp group support permission set essentials.gamemode.creative true"
+    
+    # ==================================================
+    # 4. SR.MODER — Наследует m.moder
+    # ==================================================
+    execute console command "lp creategroup s.moder"
+    execute console command "lp group s.moder setweight 90"
+    execute console command "lp group s.moder meta setprefix ""<gradient:#881337:#f472b6>&lsʀ.ᴍᴏᴅᴇʀ</gradient> &8| &f"""
+    execute console command "lp group s.moder permission clear"
+    execute console command "lp group s.moder parent add m.moder"
+    
+    # Бан / мут расширенный
+    execute console command "lp group s.moder permission set essentials.ban true"
+    execute console command "lp group s.moder permission set essentials.mute true"
+    execute console command "lp group s.moder permission set essentials.tempban.max.30d true"
+    execute console command "lp group s.moder permission set essentials.tempmute.max.7d true"
+    execute console command "lp group s.moder permission set essentials.ban-ip true"
+    execute console command "lp group s.moder permission set minecraft.command.ban-ip true"
+    
+    # Расширенные модераторские команды
+    execute console command "lp group s.moder permission set essentials.tp true"
+    execute console command "lp group s.moder permission set essentials.tphere true"
+    execute console command "lp group s.moder permission set essentials.tpo true"
+    execute console command "lp group s.moder permission set essentials.tpohere true"
+    execute console command "lp group s.moder permission set essentials.invsee true"
+    execute console command "lp group s.moder permission set essentials.socialspy true"
+    execute console command "lp group s.moder permission set essentials.vanish true"
+    execute console command "lp group s.moder permission set essentials.vanish.see true"
+    execute console command "lp group s.moder permission set essentials.clear true"
+    execute console command "lp group s.moder permission set coreprotect.inspect true"
+    execute console command "lp group s.moder permission set essentials.sethome.multiple.unlimited true"
+    
+    # Иммунитет
+    execute console command "lp group s.moder permission set essentials.ban.exempt true"
+    execute console command "lp group s.moder permission set essentials.mute.exempt true"
+    execute console command "lp group s.moder permission set essentials.kick.exempt true"
+    
+    # ==================================================
+    # 3. JR.MODER (m.moder) — Наследует default
+    # ==================================================
+    execute console command "lp creategroup m.moder"
+    execute console command "lp group m.moder setweight 80"
+    execute console command "lp group m.moder meta setprefix ""<gradient:#f97316:#facc15>&lᴊʀ.ᴍᴏᴅᴇʀ</gradient> &8| &f"""
+    execute console command "lp group m.moder permission clear"
+    execute console command "lp group m.moder parent add default"
+    
+    # Временный бан / мут с лимитами
+    execute console command "lp group m.moder permission set essentials.tempban true"
+    execute console command "lp group m.moder permission set essentials.tempban.max.3d true"
+    execute console command "lp group m.moder permission set essentials.tempmute true"
+    execute console command "lp group m.moder permission set essentials.tempmute.max.1d true"
+    execute console command "lp group m.moder permission set essentials.kick true"
+    execute console command "lp group m.moder permission set essentials.warn true"
+    execute console command "lp group m.moder permission set essentials.gamemode true"
+    execute console command "lp group m.moder permission set essentials.gamemode.creative true"
+    execute console command "lp group m.moder permission set essentials.gamemode.survival true"
+    execute console command "lp group m.moder permission set essentials.gamemode.spectator true"
+    
+    # 3 сетхома
+    execute console command "lp group m.moder permission set essentials.sethome.multiple true"
+    execute console command "lp group m.moder permission set essentials.sethome.multiple.m_moder true"
+    execute console command "lp group m.moder permission set rtp.bypass.cost true"
+    
+    # Иммунитет
+    execute console command "lp group m.moder permission set essentials.ban.exempt true"
+    execute console command "lp group m.moder permission set essentials.mute.exempt true"
+    execute console command "lp group m.moder permission set essentials.kick.exempt true"
+    
+    # ==================================================
+    # 4. SUPPORTER — Наследует player, 3 сетхома + /heal
+    # ==================================================
+    execute console command "lp creategroup supporter"
+    execute console command "lp group supporter setweight 50"
+    execute console command "lp group supporter meta setprefix ""<gradient:#15803d:#22c55e>&lsᴜᴘᴘᴏʀᴛᴇʀ</gradient> &8| &f"""
+    execute console command "lp group supporter permission clear"
+    execute console command "lp group supporter parent add player"
+    
+    # 3 сетхома
+    execute console command "lp group supporter permission set essentials.sethome.multiple true"
+    execute console command "lp group supporter permission set essentials.sethome.multiple.supporter true"
+    execute console command "lp group supporter permission set homeplugin.limit.supporter true"
+    
+    # /heal только себя
+    execute console command "lp group supporter permission set essentials.heal true"
+    execute console command "lp group supporter permission set essentials.heal.others false"
+    
+    # ==================================================
+    # 5. VIP — Наследует player, 2 сетхома и ничего более
+    # ==================================================
+    execute console command "lp creategroup vip"
+    execute console command "lp group vip setweight 30"
+    execute console command "lp group vip meta setprefix ""<gradient:#15803d:#22c55e:#86efac>&lᴠɪᴘ</gradient> &8| &f"""
+    execute console command "lp group vip permission clear"
+    execute console command "lp group vip parent add player"
+    
+    # Только 2 сетхома
+    execute console command "lp group vip permission set essentials.sethome.multiple true"
+    execute console command "lp group vip permission set essentials.sethome.multiple.vip true"
+    execute console command "lp group vip permission set homeplugin.limit.vip true"
+    
+    # ==================================================
+    # 5. DEFAULT / ᴘʟᴀʏᴇʀ — Базовые права для всех
+    # ==================================================
+    execute console command "lp group default setweight 10"
+    execute console command "lp group default meta setprefix ""&7ᴘʟᴀʏᴇʀ &8| &7"""
+    execute console command "lp group default permission clear"
+    
+    execute console command "lp creategroup player"
+    execute console command "lp group player setweight 10"
+    execute console command "lp group player meta setprefix ""&7ᴘʟᴀʏᴇʀ &8| &7"""
+    execute console command "lp group player permission clear"
+    
+    # Базовые Essentials команды для всех игроков
+    loop "default" and "player":
+        # Дом
+        execute console command "lp group %loop-value% permission set essentials.sethome true"
+        execute console command "lp group %loop-value% permission set essentials.home true"
+        execute console command "lp group %loop-value% permission set essentials.delhome true"
+        execute console command "lp group %loop-value% permission set essentials.listhome true"
+        execute console command "lp group %loop-value% permission set homeplugin.limit.default true"
+        # Спавн и возврат
+        execute console command "lp group %loop-value% permission set essentials.spawn true"
+        execute console command "lp group %loop-value% permission set essentials.back true"
+        execute console command "lp group %loop-value% permission set essentials.back.ondeath true"
+        # Чат и личные сообщения
+        execute console command "lp group %loop-value% permission set essentials.msg true"
+        execute console command "lp group %loop-value% permission set essentials.reply true"
+        execute console command "lp group %loop-value% permission set essentials.mail true"
+        execute console command "lp group %loop-value% permission set essentials.mail.send true"
+        # Баланс и оплата
+        execute console command "lp group %loop-value% permission set essentials.balance true"
+        execute console command "lp group %loop-value% permission set essentials.pay true"
+        execute console command "lp group %loop-value% permission set essentials.baltop true"
+        # Утилиты
+        execute console command "lp group %loop-value% permission set essentials.trash true"
+        execute console command "lp group %loop-value% permission set essentials.afk true"
+        execute console command "lp group %loop-value% permission set essentials.helpop true"
+        execute console command "lp group %loop-value% permission set essentials.list true"
+        execute console command "lp group %loop-value% permission set essentials.whois true"
+        execute console command "lp group %loop-value% permission set essentials.ping true"
+        execute console command "lp group %loop-value% permission set essentials.tpa true"
+        execute console command "lp group %loop-value% permission set essentials.tpaccept true"
+        execute console command "lp group %loop-value% permission set essentials.tpdeny true"
+        # WorldGuard клейм
+        execute console command "lp group %loop-value% permission set worldedit.wand true"
+        execute console command "lp group %loop-value% permission set worldedit.selection.pos true"
+        execute console command "lp group %loop-value% permission set worldedit.selection.hpos true"
+        execute console command "lp group %loop-value% permission set worldguard.region.claim true"
+        execute console command "lp group %loop-value% permission set worldguard.region.info true"
+        execute console command "lp group %loop-value% permission set worldguard.region.info.own true"
+        execute console command "lp group %loop-value% permission set worldguard.region.info.member true"
+        execute console command "lp group %loop-value% permission set worldguard.region.addowner.own.* true"
+        execute console command "lp group %loop-value% permission set worldguard.region.removeowner.own.* true"
+        execute console command "lp group %loop-value% permission set worldguard.region.addmember.own.* true"
+        execute console command "lp group %loop-value% permission set worldguard.region.removemember.own.* true"
+        execute console command "lp group %loop-value% permission set worldguard.region.list.own true"
+        execute console command "lp group %loop-value% permission set worldguard.region.remove.own.* true"
+        
+    send "[FableCraft] LuckPerms ranks and permissions successfully configured!" to console

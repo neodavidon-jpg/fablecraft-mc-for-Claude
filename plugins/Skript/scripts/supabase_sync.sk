@@ -1,0 +1,43 @@
+# ======================================================
+# FABLECRAFT — SUPABASE STATISTICS COUPLER
+# ======================================================
+# Записывает убийства, смерти и время игры в файлы для
+# фоновой синхронизации скриптом Node.js.
+# Требует: SkBee addon (для файловых операций)
+
+# Подсчет убийств и смертей
+on death of player:
+    set {_victim} to victim
+    add 1 to {deaths::%uuid of {_victim}%}
+    if attacker is a player:
+        add 1 to {kills::%uuid of attacker%}
+    saveStats({_victim})
+    if attacker is a player:
+        saveStats(attacker)
+
+# Подсчет времени игры (каждые 60 секунд)
+every 1 minute:
+    loop all players:
+        add 60 to {playtime::%uuid of loop-player%}
+        saveStats(loop-player)
+
+# Инициализация при входе игрока
+on join:
+    if {playtime::%uuid of player%} is not set:
+        set {playtime::%uuid of player%} to 0
+    if {kills::%uuid of player%} is not set:
+        set {kills::%uuid of player%} to 0
+    if {deaths::%uuid of player%} is not set:
+        set {deaths::%uuid of player%} to 0
+    saveStats(player)
+
+# Функция для сохранения статистики в локальный файл
+function saveStats(p: player):
+    set {_u} to uuid of {_p}
+    set {_name} to name of {_p}
+    set {_rank} to {_p}'s group
+    if {_rank} is not set:
+        set {_rank} to "default"
+        
+    set {_logText} to "USER_STATS|%{_u}%|%{_name}%|%{kills::%{_u}%}%|%{deaths::%{_u}%}%|%{playtime::%{_u}%}%|%{_rank}%"
+    log {_logText} to "stats_sync.log"

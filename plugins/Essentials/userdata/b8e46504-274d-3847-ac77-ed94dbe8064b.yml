@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 26.0.55.153
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784996030565
+  login: 1784995771723
+money: '0'
+last-account-name: Wemmbu
+lastlocation:
+  world: 88b62b66-2e9e-424a-a5d6-a1eb46dfabc9
+  world-name: world
+  x: -151.55199542361314
+  y: 102.68785766138629
+  z: 196.40942439136637
+  yaw: 90.7496337890625
+  pitch: 58.20000076293945
+logoutlocation:
+  world: 88b62b66-2e9e-424a-a5d6-a1eb46dfabc9
+  world-name: world
+  x: -140.3860054458953
+  y: 127.79435603526674
+  z: 162.02544751320875
+  yaw: 71.09844207763672
+  pitch: 62.99977111816406

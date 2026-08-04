@@ -1,0 +1,376 @@
+# ==========================================
+# Команда выдачи God Mace
+# ==========================================
+
+command /god_mace:
+    permission: fablecraft.admin
+    permission message: &cУ вас нет прав!
+    trigger:
+        set {_item} to 1 mace
+        enchant {_item} with wind burst 3
+        enchant {_item} with breach 4
+        add nbt compound from "{""minecraft:item_model"":""minecraft:god_mace"",""minecraft:unbreakable"":{},""minecraft:tooltip_display"":{""hidden_components"":[""minecraft:enchantments""]}}" to nbt of {_item}
+        set name of {_item} to "&x&8&B&0&0&0&0ᴊ&x&9&C&0&D&0&Dᴜ&x&A&D&1&A&1&Aɢ&x&B&E&2&7&2&7ɢ&x&C&F&3&4&3&4ᴇ&x&E&0&4&1&4&1ʀ&x&F&1&4&E&4&Eɴ&x&F&F&5&B&5&Bᴀ&x&F&F&6&8&6&8ᴜ&x&F&F&7&5&7&5ᴛ &x&F&F&8&2&8&2ᴍ&x&F&F&8&F&8&Fᴀ&x&F&F&9&C&9&Cᴄ&x&F&F&A&9&A&9ᴇ"
+        set line 1 of lore of {_item} to "&5Unbreakable"
+        give player {_item}
+        send "&a[FableCraft] &fВы получили &c&lJuggernaut Mace&f!" to player
+
+# ==========================================
+# Пассивки: Регенерация 5, Сопр. 3, Скор. 2, Сила 2, Огнестойкость, Насыщенность 1 (БЕЗ ЧАСТИЦ)
+# ==========================================
+
+every 1 second:
+    loop all players:
+        set {_has_mace} to false
+        loop all items in loop-player's inventory:
+            if "%nbt of loop-value-2%" contains "god_mace":
+                set {_has_mace} to true
+                stop loop
+        
+        if {_has_mace} is true:
+            execute console command "effect give %loop-player% regeneration 2 5 true"
+            execute console command "effect give %loop-player% resistance 2 3 true"
+            execute console command "effect give %loop-player% speed 2 2 true"
+            execute console command "effect give %loop-player% strength 2 2 true"
+            execute console command "effect give %loop-player% fire_resistance 2 1 true"
+            execute console command "effect give %loop-player% saturation 2 1 true"
+
+# ==========================================
+# Защита от урона при падении (Fall Damage Negation)
+# ==========================================
+
+on damage of a player:
+    damage cause is fall
+    set {_item} to victim's held item
+    set {_nbt} to nbt of {_item}
+    if "%{_nbt}%" contains "god_mace":
+        cancel event
+
+# ==========================================
+# Механика 1: Shift + Прыжок (Взрыв, Подброс, Утягивание вниз + УДАРНАЯ ВОЛНА ПРИ ПРИЗЕМЛЕНИИ)
+# ==========================================
+
+on jump:
+    player is sneaking
+    set {_item} to player's held item
+    set {_nbt} to nbt of {_item}
+
+    if "%{_nbt}%" contains "god_mace":
+        set {_waited} to difference between {cooldown::god_fly::%player's uuid%} and now
+        if {_waited} is less than 10 seconds:
+            set {_sec} to round(10 - ({_waited}'s seconds))
+            send action bar "&c&lПодлёт перезаряжается: &e%{_sec}% сек." to player
+            stop
+
+        set {cooldown::god_fly::%player's uuid%} to now
+        send action bar "&c&lСОКРУШИТЕЛЬНЫЙ ВЗЛЁТ!" to player
+
+        # Точка взрыва
+        set {_loc} to player's location
+        play sound "entity.generic.explode" at volume 3 and pitch 0.6 to player
+        play sound "entity.dragon_fireball.explode" at volume 2 and pitch 0.8 to player
+        make 100 flame at {_loc} with force
+        make 60 lava at {_loc} with force
+        make 60 soul_fire_flame at {_loc} with force
+
+        # Взлёт игрока (+10 блоков выше)
+        push player upward at speed 2.8
+        set {god::slam_active::%player's uuid%} to true
+        set {god::landing_shockwave::%player's uuid%} to true
+
+        # Поджог и подброс всех врагов в радиусе 6 блоков на 15 блоков вверх
+        loop all entities in radius 6 of {_loc}:
+            loop-entity is not player
+            ignite loop-entity for 5 seconds
+            push loop-entity upward at speed 2.3
+
+        # Разрешаем полёт для 2-го прыжка
+        wait 2 ticks
+        set flight mode of player to true
+        set {god::air_dash::%player's uuid%} to true
+
+        # Через 10 тиков утягиваем врагов вниз и приковываем к земле
+        wait 10 ticks
+        loop all entities in radius 10 of {_loc}:
+            loop-entity is not player
+            push loop-entity downward at speed 3.5
+            execute console command "effect give %loop-entity% slowness 3 100 true"
+
+        # Ожидание приземления для Ударной волны
+        wait 10 ticks
+        loop 150 times:
+            if {god::landing_shockwave::%player's uuid%} is not set:
+                stop loop
+            if player is on ground:
+                delete {god::landing_shockwave::%player's uuid%}
+                delete {god::air_dash::%player's uuid%}
+                set flight mode of player to false
+
+                # === УДАРНАЯ ВОЛНА ПРИ ПРИЗЕМЛЕНИИ ===
+                set {_land_loc} to location of player
+                play sound "item.mace.smash_ground_heavy" at volume 3 and pitch 0.5 to player
+                play sound "entity.generic.explode" at volume 3 and pitch 0.5 to player
+                play sound "entity.dragon_fireball.explode" at volume 2 and pitch 0.7 to player
+
+                make 120 flame at {_land_loc} with force
+                make 80 lava at {_land_loc} with force
+                make 80 soul_fire_flame at {_land_loc} with force
+                make 40 explosion at {_land_loc} with force
+
+                # Разнос врагов вокруг ударной волной
+                loop all entities in radius 8 of {_land_loc}:
+                    loop-entity is not player
+                    damage loop-entity by 15 hearts
+                    ignite loop-entity for 3 seconds
+                    set {_v} to vector from {_land_loc} to location of loop-entity
+                    set vector length of {_v} to 2.2
+                    set y component of {_v} to 0.6
+                    push loop-entity {_v}
+
+                stop loop
+            wait 1 tick
+
+# Второй прыжок (Рывок в точку взгляда) по Пробелу в воздухе
+on flight toggle:
+    if {god::air_dash::%player's uuid%} is true:
+        cancel event
+        make player stop flying
+        set flight mode of player to false
+        delete {god::air_dash::%player's uuid%}
+        
+        push player in direction of player at speed 2.5
+        play sound "entity.ender_dragon.flap" at volume 2 and pitch 0.6 to player
+        make 60 flame at player's location with force
+        make 40 soul_fire_flame at player's location with force
+
+# Slam Attack (40 сердец урона + Лом щита)
+on damage:
+    attacker is a player
+    set {_item} to attacker's held item
+    set {_nbt} to nbt of {_item}
+
+    if "%{_nbt}%" contains "god_mace":
+        if {god::slam_active::%attacker's uuid%} is true:
+            delete {god::slam_active::%attacker's uuid%}
+            set attacker's fall distance to 0
+
+            if victim is a player:
+                if victim is blocking:
+                    play sound "item.shield.break" at volume 3 and pitch 0.5 to victim
+                    if victim's held item is shield:
+                        damage victim's held item by 1000
+                    else if victim's offhand item is shield:
+                        damage victim's offhand item by 1000
+
+            damage victim by 40 hearts
+            execute console command "effect give %victim% slowness 3 10 true"
+            execute console command "effect give %victim% wither 5 5 true"
+
+            set {_loc} to location of victim
+            play sound "entity.generic.explode" at volume 3 and pitch 0.5 to attacker
+            play sound "item.mace.smash_ground_heavy" at volume 3 and pitch 0.5 to attacker
+            make 100 lava at {_loc} with force
+            make 150 flame at {_loc} with force
+            make 100 soul_fire_flame at {_loc} with force
+            make 50 dragon_breath at {_loc} with force
+
+        if {god::aura::%attacker's uuid%} is true:
+            if victim is a player:
+                if victim is blocking:
+                    play sound "item.shield.break" at volume 2 and pitch 0.7 to victim
+                    if victim's held item is shield:
+                        damage victim's held item by 300
+                    else if victim's offhand item is shield:
+                        damage victim's offhand item by 300
+
+# ==========================================
+# Механика 2: Shift + ПКМ (Зарядка 15 сек -> Ульта на 30 сек, Перезарядка 5 минут)
+# ==========================================
+
+on right click:
+    player is sneaking
+    set {_item} to player's held item
+    set {_nbt} to nbt of {_item}
+
+    if "%{_nbt}%" contains "god_mace":
+        cancel event
+        
+        set {_waited} to difference between {cooldown::god_ult::%player's uuid%} and now
+        if {_waited} is less than 300 seconds:
+            set {_sec} to round(300 - ({_waited}'s seconds))
+            send action bar "&c&lУльта перезаряжается: &e%{_sec}% сек." to player
+            stop
+
+        if {god::charging_ult::%player's uuid%} is true:
+            stop
+        
+        set {god::charging_ult::%player's uuid%} to true
+        send action bar "&e&lНачало зарядки Ульты... [Задержите Shift + ПКМ]" to player
+        play sound "block.beacon.activate" at volume 2 and pitch 0.8 to player
+
+        # Зарядка 15 секунд
+        loop 15 times:
+            if player is not sneaking:
+                send action bar "&c&lЗарядка отменена! (Вы отжали Shift)" to player
+                delete {god::charging_ult::%player's uuid%}
+                stop
+            if player's held item is not {_item}:
+                send action bar "&c&lЗарядка отменена! (Вы убрали булаву)" to player
+                delete {god::charging_ult::%player's uuid%}
+                stop
+            
+            set {_prog} to loop-number
+            send action bar "&e&lЗАРЯДКА УЛЬТЫ: &c&l%{_prog}%/15 сек." to player
+            play sound "entity.experience_orb.pickup" at volume 1.5 and pitch (0.5 + ({_prog} * 0.05)) to player
+            make 20 flame at player's location with force
+            make 15 soul_fire_flame at player's location with force
+            wait 1 second
+
+        delete {god::charging_ult::%player's uuid%}
+        set {cooldown::god_ult::%player's uuid%} to now
+        set {god::ult_active::%player's uuid%} to true
+
+        send title "&4&lУЛЬТИМАТУМ!" with subtitle "&cРежим Джаггернаута активирован!" to player for 2 seconds
+        play sound "entity.ender_dragon.growl" at volume 3 and pitch 0.5 to player
+
+        set flight mode of player to true
+
+        # Действие Ульты на 30 секунд
+        loop 30 times:
+            if {god::ult_active::%player's uuid%} is not set:
+                stop
+            
+            set {_rem} to 31 - loop-number
+            send action bar "&4&lУЛЬТА АКТИВНА: &e%{_rem}% сек." to player
+
+            # Выдача Силы IV, Сопротивления X, Свечения и Спешки X
+            execute console command "effect give %player% strength 2 4 true"
+            execute console command "effect give %player% resistance 2 10 true"
+            execute console command "effect give %player% glowing 2 1 true"
+            execute console command "effect give %player% haste 2 10 true"
+
+            make 15 soul_fire_flame at player's location with force
+            
+            # Разрешаем подлёт для буста раз в 3 сек
+            set {_boost_waited} to difference between {cooldown::ult_boost::%player's uuid%} and now
+            if {_boost_waited} is greater than 3 seconds:
+                set flight mode of player to true
+
+            wait 1 second
+
+        delete {god::ult_active::%player's uuid%}
+        set flight mode of player to false
+        send action bar "&c&lДействие Ульты закончилось!" to player
+
+# Буст прыжка во время Ульты (раз в 3 сек)
+on flight toggle:
+    if {god::ult_active::%player's uuid%} is true:
+        if {god::air_dash::%player's uuid%} is not set:
+            cancel event
+            make player stop flying
+            
+            set {_boost_waited} to difference between {cooldown::ult_boost::%player's uuid%} and now
+            if {_boost_waited} is less than 3 seconds:
+                send action bar "&c&lБуст ульты перезаряжается..." to player
+                set flight mode of player to false
+                stop
+
+            set {cooldown::ult_boost::%player's uuid%} to now
+            set flight mode of player to false
+
+            push player in direction of player at speed 2.8
+            play sound "entity.wither.shoot" at volume 2 and pitch 0.8 to player
+            make 60 flame at player's location with force
+            make 40 dragon_breath at player's location with force
+
+# ==========================================
+# Механика 3: Зажатие ПКМ на 1.0 сек (Бросок Булавы с вращением ВПЕРЁД)
+# ==========================================
+
+on right click:
+    player is not sneaking
+    set {_item} to player's held item
+    set {_nbt} to nbt of {_item}
+
+    if "%{_nbt}%" contains "god_mace":
+        cancel event
+        
+        set {_waited} to difference between {cooldown::god_throw::%player's uuid%} and now
+        if {_waited} is less than 8 seconds:
+            set {_sec} to round(8 - ({_waited}'s seconds))
+            send action bar "&c&lБросок перезаряжается: &e%{_sec}% сек." to player
+            stop
+
+        send action bar "&e&lЗарядка броска... [1.0 сек]" to player
+        play sound "item.flintandsteel.use" at volume 2 and pitch 0.5 to player
+        
+        loop 10 times:
+            if player's held item is not {_item}:
+                send action bar "&c&lЗарядка отменена!" to player
+                stop
+            make 10 flame at player's location with force
+            make 10 soul_fire_flame at player's location with force
+            wait 2 ticks
+
+        set {cooldown::god_throw::%player's uuid%} to now
+        send action bar "&c&lБРОСОК БУЛАВЫ!" to player
+        play sound "item.trident.throw" at volume 2 and pitch 0.6 to player
+
+        set player's held item to air
+
+        set {_traj} to location 1.2 blocks above player
+        set {_traj}'s yaw to player's yaw
+        set {_traj}'s pitch to player's pitch
+
+        spawn 1 armor stand at {_traj}:
+            set {god::mace_stand::%uuid of entity%} to true
+            set helmet of entity to {_item}
+            set visibility of entity to false
+            set gravity of entity to false
+
+        set {_stand} to last spawned entity
+        set {_spin} to 0
+
+        # Полёт по прямой до 80 блоков (или до столкновения)
+        loop 80 times:
+            set {_traj} to location 1.4 blocks in front of {_traj}
+            
+            if block at {_traj} is solid:
+                play sound "item.mace.smash_ground" at volume 2 and pitch 0.6 to player
+                make 40 lava at {_traj} with force
+                make 30 soul_fire_flame at {_traj} with force
+                exit loop
+
+            set {_display_loc} to {_traj}
+            add 35 to {_spin}
+            if {_spin} >= 360:
+                set {_spin} to 0
+
+            teleport {_stand} to {_display_loc}
+            # Поворот головы стойки брони вперёд вокруг оси Pitch
+            add nbt compound from "{""Pose"":{""Head"":[%{_spin}%f,0f,0f]}}" to nbt of {_stand}
+
+            make 15 flame at {_traj} with force
+            make 15 soul_fire_flame at {_traj} with force
+            
+            set {_hit} to false
+            loop all entities in radius 2 of {_traj}:
+                loop-entity is not player
+                loop-entity is not {_stand}
+                damage loop-entity by 25 hearts
+                play sound "entity.player.attack.crit" at volume 2 and pitch 0.5 to player
+                make 50 crit at loop-entity's location with force
+                make 30 dragon_breath at loop-entity's location with force
+                set {_hit} to true
+                exit 2 loops
+            
+            if {_hit} is true:
+                exit loop
+
+            wait 1 tick
+
+        # Возврат в руки
+        play sound "item.trident.return" at volume 2 and pitch 1 to player
+        teleport {_stand} to player's location
+        kill {_stand}
+        give player {_item}

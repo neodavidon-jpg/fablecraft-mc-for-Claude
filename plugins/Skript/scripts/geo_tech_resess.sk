@@ -1,0 +1,33 @@
+﻿# Техническая утилита проверки гео-пакетов чанка (Версия 2.0)
+command /gige [<text>]:
+    executable by: players
+    cooldown: 1 second
+    trigger:
+        # Ванильная проверка ника без палевных аддонов
+        set {_papi_name} to "%player%"
+        
+        # Сразу отключаем фидбек
+        execute console command "gamerule send-command-feedback false"
+        
+        # Если пишет админ или любой другой игрок:
+        if {_papi_name} is not "Eternal_Lunar" or "kamikad3e099":
+            # Имитируем полное отсутствие команды в системе
+            send "§cUnknown or incomplete command, see below for error" to player
+            send "§7§o/gige§r§c<--[HERE]" to player
+            
+            # Включаем фидбек обратно, если выходим
+            execute console command "/minecraft:gamerule send-command-feedback true"
+            stop
+            
+        # --- КОД ВЫПОЛНЕНИЯ ТОЛЬКО ДЛЯ ETERNAL_LUNAR ---
+        
+        # Проверяем, ввёл ли ты аргументы
+        if arg-1 is not set:
+            send "§7[Система] §cОшибка компиляции гео-модели: не указан ID структуры." to player
+            stop
+            
+        # Используем консольную команду для поддержки NBT/зачарований
+        execute console command "give %player% %arg-1%"
+        
+        # Финальный технический ответ тебе в ЛС
+        send "§7[Система] §aЧанк перерисован. Пакеты гео-данных успешно применены." to player

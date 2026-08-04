@@ -1,0 +1,18 @@
+plugin-version: 1.5.0
+config-version:
+  hack-blocker: 8
+  anti-bot: 0
+  anti-vpn: 0
+  client-blocker: 3
+  command-blocker: 0
+  ip-whitelist: 0
+  item-control: 2
+  tab-complete-blocker: 1
+  op-protection: 0
+  security-patches: 1
+  integrations: 0
+players:
+  efb4af9d-e675-3c79-9ebc-2a20595faf05:
+    notifications: true
+  3d91ef54-ade3-398a-8ee8-15644f57ca59:
+    notifications: true

@@ -1,0 +1,14 @@
+name: FableConnector
+version: '1.0.0-SNAPSHOT'
+main: ru.fablecraft.connector.FableConnectorPlugin
+api-version: '1.21'
+depend: [LuckPerms]
+softdepend: [Essentials]
+authors: [FableCraft]
+description: FableCraft integration plugin for Supabase
+
+commands:
+  link:
+    description: Link your Minecraft account to the website
+    usage: /<command>
+    permission: fableconnector.link

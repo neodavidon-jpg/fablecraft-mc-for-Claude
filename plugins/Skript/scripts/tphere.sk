@@ -1,0 +1,7 @@
+﻿command /tphere <player>:
+    permission: skript.tphere
+    description: Teleport a player to you.
+    usage: /tphere <player>
+    trigger:
+        teleport arg-1 to player
+        send "&aИгрок %arg-1% был телепортирован к вам." to player

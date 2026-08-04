@@ -1,0 +1,365 @@
+recipes:
+  void_shard:
+    type: SHAPED
+    result:
+      item: echo_shard
+      amount: 1
+      name: '&5&lОсколок Пустоты'
+      lore:
+      - '&7Магический артефакт из глубин...'
+    pattern:
+    - AAA
+    - AEA
+    - AAA
+    ingredients:
+      A: amethyst_shard
+      E: echo_shard
+  custom_recipe_1782146574032:
+    ingredients:
+      '0':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+      '1':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_ingot
+        count: 1
+        schema_version: 1
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+      '3':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:string
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+      '6':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+      '8':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:phantom_membrane
+        count: 1
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:elytra
+      count: 1
+      schema_version: 1
+  custom_recipe_1782220326953:
+    ingredients:
+      '0':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '1':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '3':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:enchanted_golden_apple
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '6':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '7':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+      '8':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:gold_ingot
+        count: 1
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:enchanted_golden_apple
+      count: 2
+      schema_version: 1
+  custom_recipe_1783237058182:
+    ingredients:
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:stick
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:stick
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:string
+        count: 1
+        schema_version: 1
+      '6':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:stick
+        count: 1
+        schema_version: 1
+      '8':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:iron_ingot
+        count: 1
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:fishing_rod
+      count: 1
+      components:
+        minecraft:lore: '[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Позволяет
+          взбираться по стенам",underlined:0b},{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"и
+          притягивать к себе сущностей.",underlined:0b},"",{bold:0b,color:"light_purple",extra:[{color:"yellow",text:"3
+          сек."}],italic:0b,obfuscated:0b,strikethrough:0b,text:"Перезарядка: ",underlined:0b}]'
+        minecraft:custom_name: '{bold:1b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Гарпун",underlined:0b}'
+      schema_version: 1
+  custom_recipe_1785761757265:
+    ingredients:
+      '0':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:emerald_block
+        count: 1
+        schema_version: 1
+      '1':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:emerald_block
+        count: 1
+        schema_version: 1
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:emerald_block
+        count: 1
+        schema_version: 1
+      '3':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:emerald
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:heavy_core
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:emerald
+        count: 1
+        schema_version: 1
+      '7':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:breeze_rod
+        count: 1
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:mace
+      count: 1
+      components:
+        minecraft:item_model: '"minecraft:emerald_mace"'
+        minecraft:unbreakable: '{}'
+        minecraft:lore: '[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Unbreakable",underlined:0b}]'
+        minecraft:custom_name: '{bold:0b,color:"green",extra:[{color:"#4DFC61",extra:[{color:"#44FA6D",extra:[{color:"#3CF77A",extra:[{color:"#33F586",extra:[{color:"#2BF292",extra:[{color:"#22EF9F",extra:[{color:"#11E9B8",extra:[{color:"#09E7C4",extra:[{color:"#00E4D1",extra:[{color:"#00E1DD",text:"ᴇ"}],text:"ᴄ"}],text:"ᴀ"}],text:"ᴍ"}],text:"ᴅ
+          "}],text:"ʟ"}],text:"ᴀ"}],text:"ʀ"}],text:"ᴇ"}],text:"ᴍ"}],italic:0b,obfuscated:0b,strikethrough:0b,text:"ᴇ",underlined:0b}'
+      schema_version: 1
+  custom_recipe_1785762645284:
+    ingredients:
+      '0':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_ingot
+        count: 1
+        schema_version: 1
+      '1':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_block
+        count: 1
+        schema_version: 1
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_ingot
+        count: 1
+        schema_version: 1
+      '3':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_block
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:nether_star
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_block
+        count: 1
+        schema_version: 1
+      '7':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:mace
+        count: 1
+        components:
+          minecraft:item_model: '"minecraft:crimson_mace"'
+          minecraft:unbreakable: '{}'
+          minecraft:lore: '[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Unbreakable",underlined:0b}]'
+          minecraft:custom_name: '{bold:0b,color:"red",extra:[{color:"#F84D4D",extra:[{color:"#F24444",extra:[{color:"#EB3C3C",extra:[{color:"#E53333",extra:[{color:"#DE2B2B",extra:[{color:"#D11A1A",extra:[{color:"#C40909",extra:[{color:"#BD0000",extra:[{color:"#B70000",extra:[{color:"#B00000",text:"ᴇ"}],text:"ᴄ"}],text:"ᴀ"}],text:"ᴍ"}],text:"ɴ
+            "}],text:"ᴏ"}],text:"s"}],text:"ᴍ"}],text:"ɪ"}],text:"ʀ"}],italic:0b,obfuscated:0b,strikethrough:0b,text:"ᴄ",underlined:0b}'
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:mace
+      count: 1
+      components:
+        minecraft:item_model: '"minecraft:god_mace"'
+        minecraft:unbreakable: '{}'
+        minecraft:lore: '[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Unbreakable",underlined:0b}]'
+        minecraft:tooltip_display: '{hidden_components:["minecraft:enchantments"]}'
+        minecraft:enchantments: '{"minecraft:breach":4,"minecraft:wind_burst":3}'
+        minecraft:custom_name: '{bold:0b,color:"#8B0000",extra:[{color:"#9C0D0D",extra:[{color:"#AD1A1A",extra:[{color:"#BE2727",extra:[{color:"#CF3434",extra:[{color:"#E04141",extra:[{color:"#F14E4E",extra:[{color:"#FF5B5B",extra:[{color:"#FF6868",extra:[{color:"#FF7575",extra:[{color:"#FF8282",extra:[{color:"#FF8F8F",extra:[{color:"#FF9C9C",extra:[{color:"#FFA9A9",text:"ᴇ"}],text:"ᴄ"}],text:"ᴀ"}],text:"ᴍ"}],text:"ᴛ
+          "}],text:"ᴜ"}],text:"ᴀ"}],text:"ɴ"}],text:"ʀ"}],text:"ᴇ"}],text:"ɢ"}],text:"ɢ"}],text:"ᴜ"}],italic:0b,obfuscated:0b,strikethrough:0b,text:"ᴊ",underlined:0b}'
+      schema_version: 1
+  custom_recipe_1785763156217:
+    ingredients:
+      '0':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_ingot
+        count: 1
+        schema_version: 1
+      '1':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:nether_star
+        count: 1
+        schema_version: 1
+      '2':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:netherite_ingot
+        count: 1
+        schema_version: 1
+      '3':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:end_crystal
+        count: 1
+        schema_version: 1
+      '4':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:fishing_rod
+        count: 1
+        schema_version: 1
+      '5':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:end_crystal
+        count: 1
+        schema_version: 1
+      '6':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:redstone_block
+        count: 1
+        schema_version: 1
+      '7':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:tnt
+        count: 1
+        schema_version: 1
+      '8':
+        ==: org.bukkit.inventory.ItemStack
+        DataVersion: 4671
+        id: minecraft:redstone_block
+        count: 1
+        schema_version: 1
+    output:
+      ==: org.bukkit.inventory.ItemStack
+      DataVersion: 4671
+      id: minecraft:fishing_rod
+      count: 1
+      components:
+        minecraft:lore: '[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Нажмите
+          ПКМ, чтобы вызвать орбитальный удар",underlined:0b}]'
+        minecraft:custom_name: '{bold:0b,color:"red",italic:0b,obfuscated:0b,strikethrough:0b,text:"Орбитальная
+          Пушка",underlined:0b}'
+      schema_version: 1

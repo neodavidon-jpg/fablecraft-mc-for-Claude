@@ -1,0 +1,32 @@
+[
+  {
+    "uuid": "784c8df4-9436-3c8d-bbca-a317f07bae45",
+    "name": "BlackBear4910",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "ac79e9b6-a7d4-344e-be4e-975958f57819",
+    "name": "justatour",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "aaef6889-35a2-305f-88cc-865bfe8356d1",
+    "name": "BP_Absolute",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "b8e46504-274d-3847-ac77-ed94dbe8064b",
+    "name": "Wemmbu",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  },
+  {
+    "uuid": "efb4af9d-e675-3c79-9ebc-2a20595faf05",
+    "name": "Eternal_Lunar",
+    "level": 4,
+    "bypassesPlayerLimit": false
+  }
+]

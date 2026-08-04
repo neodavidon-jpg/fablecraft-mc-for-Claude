@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784898317666
+  login: 1784898310086
+money: '0'
+last-account-name: SecsNaTrone
+logoutlocation:
+  world: 88b62b66-2e9e-424a-a5d6-a1eb46dfabc9
+  world-name: world
+  x: -158.5
+  y: 119.0
+  z: 231.5
+  yaw: -172.60678100585938
+  pitch: 23.794036865234375

@@ -1,0 +1,5 @@
+# ======================================================
+# DISABLE ADVANCEMENTS
+# ======================================================
+on load:
+    execute console command "gamerule announceAdvancements false"

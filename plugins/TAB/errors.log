@@ -1,0 +1,4 @@
+24.06.2026 - 12:50:38 - [TAB v6.0.2] Failed to connect to MySQL: java.net.ConnectException: Connection refused: connect
+24.06.2026 - 12:50:38 - [TAB v6.0.2] Failed to download skin "1753261242" from MineSkin: Server returned HTTP response code: 400 for URL: https://api.mineskin.org/get/uuid/1753261242
+24.06.2026 - 13:34:05 - [TAB v6.0.2] Failed to connect to MySQL: java.net.ConnectException: Connection refused: connect
+24.06.2026 - 13:34:05 - [TAB v6.0.2] Failed to download skin "1753261242" from MineSkin: Server returned HTTP response code: 400 for URL: https://api.mineskin.org/get/uuid/1753261242

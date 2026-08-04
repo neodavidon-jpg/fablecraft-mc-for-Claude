@@ -1,0 +1,81 @@
+# ======================================================
+# AUTO BROADCAST + TRASH SYSTEM (FableCraft)
+# ======================================================
+
+# Rotating message index
+on load:
+    set {broadcast.index} to 0
+
+every 10 minutes:
+    add 1 to {broadcast.index}
+    if {broadcast.index} > 6:
+        set {broadcast.index} to 1
+        
+    if {broadcast.index} is 1:
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fИспользуйте &e/rtp &fдля случайной телепортации!"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Обычный мир — &aбесплатно"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Незер — &616 золотых слитков"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Энд — &d10 эндерняка"
+        broadcast ""
+    else if {broadcast.index} is 2:
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fХотите стать модератором?"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fНапишите &e/forum &fи подайте заявку на сайте!"
+        broadcast ""
+    else if {broadcast.index} is 3:
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fМусор в инвентаре? Используйте &e/trash"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Откроется корзина — выбросьте ненужное!"
+        broadcast ""
+    else if {broadcast.index} is 4:
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПоддержи сервер и получи привелегии!"
+        execute console command "tellraw @a ["""",{""text"":""FableCraft | "",""color"":""gold"",""bold"":true},{""text"":""https://fablecraft-mc.vercel.app"",""color"":""yellow"",""underlined"":true,""clickEvent"":{""action"":""open_url"",""value"":""https://fablecraft-mc.vercel.app""}}]"
+        broadcast ""
+    else if {broadcast.index} is 5:
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПроблемы с соединением?"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПлохой интернет, провайдер или лагает Radmin VPN?"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Попробуйте перезагрузить роутер или переподключиться к VPN!"
+        broadcast ""
+    else if {broadcast.index} is 6:
+        broadcast ""
+        broadcast "<gradient:#3b82f6:#1d4ed8>&lFableCraft</gradient> &7| &fСкучно одному?"
+        broadcast "<gradient:#3b82f6:#1d4ed8>&lFableCraft</gradient> &7| &fЗаходи в наш &9Discord &fв голосовые каналы!"
+        broadcast "<gradient:#3b82f6:#1d4ed8>&lFableCraft</gradient> &7| &7Общайся и играй с нами вместе!"
+        broadcast ""
+
+# ======================================================
+# /trash - Open disposal inventory
+# ======================================================
+command /trash:
+    trigger:
+        open chest inventory with 3 rows named "&8Корзина — выбросьте мусор" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fКорзина открыта! Всё что положите — будет удалено." to player
+
+# ======================================================
+# /forum - Link to the website
+# ======================================================
+command /forum:
+    trigger:
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fОфициальный сайт сервера:" to player
+        execute console command "tellraw %player% ["""",{""text"":""FableCraft | "",""color"":""gold"",""bold"":true},{""text"":""https://fablecraft-mc.vercel.app"",""color"":""yellow"",""underlined"":true,""clickEvent"":{""action"":""open_url"",""value"":""https://fablecraft-mc.vercel.app""}}]"
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Здесь вы можете подать заявку на модератора!" to player
+        send "" to player
+
+# ======================================================
+# /donate - Link to the donation store
+# ======================================================
+command /donate:
+    aliases: /shop, /store, /vip
+    trigger:
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fМагазин доната FableCraft:" to player
+        execute console command "tellraw %player% ["""",{""text"":""FableCraft | "",""color"":""gold"",""bold"":true},{""text"":""https://fablecraft-mc.vercel.app"",""color"":""yellow"",""underlined"":true,""clickEvent"":{""action"":""open_url"",""value"":""https://fablecraft-ru.vercel.app""}}]"
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПоддержи наш проект на сайте!" to player
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7После покупки напиши в &e/ticket &7для активации!" to player
+        send "" to player

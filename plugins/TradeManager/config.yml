@@ -1,0 +1,172 @@
+###########################################################################################################################################################################
+###################################  TradeManager Plugin By (CantBeJohn) | for permissions, please refer to the official post.  ################################
+###########################################################################################################################################################################
+
+General-Settings:
+  OP-Bypass: true
+  Check-For-Updates: true
+  Reset-All-Trade-Stock-Timer:
+    Enabled: false
+    Interval: 1h
+  Display-Disabled-Items-For-Traders:
+    Enabled: true
+  Restricted-Trading-Hours:
+    Enabled: false
+    Time: 0-18000
+    Prevent-Trade-Window:
+      Enabled: false
+      Random-Disabled-Message: &id001 []
+  Only-Display-Custom-Trades:
+    Enabled: false
+  Disable-Zombie-Villagers:
+    Enabled: false
+  Disable-Villager-Rerolling:
+    Enabled: false
+  Disabled-Worlds: *id001
+
+Villager-Trades:
+  Farmer:
+    Disabled-Trades: *id001 # Format: ITEM:AMOUNT->ITEM:AMOUNT->ITEM:AMOUNT
+    Custom-Trades: *id001 # Format: ITEM:AMOUNT->ITEM:AMOUNT->ITEM:AMOUNT->Stock Amount (Max Uses)->Cooldown (Seconds, this is optional)->Trade Level->Trade Exp->PerPlayerLimit (Minutes)->TradeRestockCooldown->Trade Biome
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Fisherman:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Mason:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Librarian:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Armorer:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: true
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Weaponsmith:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Toolsmith:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Cleric:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Fletcher:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Leatherworker:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Butcher:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Cartographer:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Shepherd:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Disable-Infection: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+  Wandering-Trader:
+    Disabled-Trades: *id001
+    Custom-Trades: *id001
+    Disabled-Messages: *id001
+    Only-Display-Custom-Trades: false
+    Preferred-Currency: EMERALD
+    Offered-Currency: EMERALD
+
+Villager-Spawns: # This setting only affects future spawning entities, already spawned entities are unaffected
+  Farmer:
+    Enabled: true
+  Fisherman:
+    Enabled: true
+  Shepherd:
+    Enabled: true
+  Fletcher:
+    Enabled: true
+  Librarian:
+    Enabled: true
+  Cartographer:
+    Enabled: true
+  Cleric:
+    Enabled: true
+  Armorer:
+    Enabled: true
+  Weaponsmith:
+    Enabled: true
+  Toolsmith:
+    Enabled: true
+  Butcher:
+    Enabled: true
+  Leatherworker:
+    Enabled: true
+  Mason:
+    Enabled: true
+  Nitwit:
+    Enabled: true
+  Wandering-Trader:
+    Enabled: true
+  Unemployed:
+    Enabled: true

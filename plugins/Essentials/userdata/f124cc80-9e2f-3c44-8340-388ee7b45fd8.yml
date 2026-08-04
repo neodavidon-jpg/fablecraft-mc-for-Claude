@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 26.155.56.59
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1783330233986
+  login: 1783330142857
+money: '0'
+last-account-name: Kurs_oring
+logoutlocation:
+  world: 5a380610-b70e-4045-93b9-eecb4e3e49b2
+  world-name: world
+  x: -564.3448426560215
+  y: 70.0
+  z: -322.61337930465254
+  yaw: -136.94985961914062
+  pitch: 23.85004997253418

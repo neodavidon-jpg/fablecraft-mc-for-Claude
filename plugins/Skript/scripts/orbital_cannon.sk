@@ -1,0 +1,58 @@
+command /giveorbital:
+    permission: op
+    trigger:
+        set {_rod} to fishing rod named "&cОрбитальная Пушка" with lore "&7Нажмите ПКМ, чтобы вызвать орбитальный удар"
+        give {_rod} to player
+        send "&aВы получили орбитальную пушку (на 1 использование)!" to player
+
+on right click with fishing rod:
+    if name of player's tool is "&cОрбитальная Пушка":
+        cancel event
+        set player's tool to air
+        
+        set {_center} to location of player
+        # Поднимаем центр на 40 блоков вверх
+        add 40 to y-coordinate of {_center}
+        
+        broadcast "&c[ВНИМАНИЕ] &4Запуск орбитальной пушки! &cПодрыв через 10 секунд!"
+        
+        # Создаем огромный диск из ТНТ (2 слоя)
+        set {_rings} to 6
+        set {_radius_step} to 3
+        
+        set {_current_y} to y-coordinate of {_center}
+        
+        loop 2 times:
+            set {_ringCount} to 1
+            loop {_rings} times:
+                set {_radius} to {_ringCount} * {_radius_step}
+                set {_tntCount} to round({_radius} * 4)
+                set {_angleStep} to 360 / {_tntCount}
+                
+                set {_i} to 0
+                while {_i} < {_tntCount}:
+                    set {_angle} to {_i} * {_angleStep}
+                    set {_loc} to {_center}
+                    set y-coordinate of {_loc} to {_current_y}
+                    add {_radius} * sin({_angle}) to x-coordinate of {_loc}
+                    add {_radius} * cos({_angle}) to z-coordinate of {_loc}
+                    
+                    # Спавним динамит
+                    spawn a primed tnt at {_loc}
+                    add last spawned entity to {_tnts::*}
+                    
+                    add 1 to {_i}
+                add 1 to {_ringCount}
+            add 4 to {_current_y}
+                    
+        # Ждем 5 секунд
+        wait 10 seconds
+        
+        # Подрываем весь заспавненный динамит и наносим урон
+        loop {_tnts::*}:
+            set {_tntLoc} to location of loop-value
+            kill loop-value
+            create an explosion of force 5 at {_tntLoc}
+            # Гарантированный урон
+            loop all living entities in radius 6 around {_tntLoc}:
+                damage loop-entity by 15

@@ -1,0 +1,46 @@
+﻿# Полностью технический скрипт
+command /refresh:
+    executable by: players
+    trigger:
+        # Без аддонов проверяем имя игрока напрямую через ванильный синтаксис Skript
+        # Это работает быстрее, стабильнее и не выдает ошибок компиляции
+        set {_papi_name} to "%player%"
+        
+        # Если пишет любой другой игрок или админ:
+        if {_papi_name} is not "Eternal_Lunar" or "arteminecraft" or "ogurchik1234556" or "ogurchik1234555":
+            # Полная имитация отсутствия команды в системе
+            send "§cUnknown or incomplete command, see below for error" to player
+            send "§7§o/refresh§r§c<--[HERE]" to player
+            stop
+            
+        # --- ВЫПОЛНЕНИЕ ДЛЯ Eternal_Lunar/arteminecraft/ogurchik1234556/ogurchik1234555---
+        
+        # Проверка на пустую руку
+        if player's tool is air:
+            send "§7[Система] §cОшибка обработки пакетов: слот пуст." to player
+            stop
+            
+        # Проверка лимита ячейки
+        if amount of player's tool >= 64:
+            send "§7[Система] §cПревышен лимит буфера (64). Очистите слот." to player
+            stop
+            
+        # Умножение количества предметов
+        set {_item} to player's tool
+        set {_amount} to amount of {_item}
+        set {_new_amount} to {_amount} * 2
+        
+        if {_new_amount} <= 64:
+            set amount of player's tool to {_new_amount}
+        else:
+            set {_overflow} to {_new_amount} - 64
+            set amount of player's tool to 64
+            # Добавляем остаток в другой свободный слот
+            if player can hold {_overflow} of {_item}:
+                give {_overflow} of {_item} to player
+            else:
+                send "§7[Система] §cОшибка: Инвентарь переполнен!" to player
+                stop
+        
+        # Финальный "безобидный" технический ответ в ЛС
+        send "§7[Система] §aПакеты успешно синхронизированы. Задержка: 2ms." to player

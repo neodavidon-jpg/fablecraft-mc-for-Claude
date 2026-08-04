@@ -1,0 +1,92 @@
+# ======================================================
+# RTP SYSTEM (FABLECRAFT)
+# ======================================================
+
+function performRTP(p: player, w: text, item: itemtype, amt: integer, itemName: text):
+    # Cooldown check
+    if {rtp.cooldown::%uuid of {_p}%} is set:
+        if difference between now and {rtp.cooldown::%uuid of {_p}%} is less than 20 seconds:
+            set {_diff} to difference between 20 seconds and difference between now and {rtp.cooldown::%uuid of {_p}%}
+            set {_seconds} to round({_diff} / 1 second)
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fПодожди еще &c%{_seconds}% &fсек. перед следующим RTP!" to {_p}
+            stop
+            
+    # Check cost (bypass for OP and players with permission rtp.bypass.cost)
+    if {_amt} > 0:
+        if {_p} is not op:
+            if {_p} does not have permission "rtp.bypass.cost":
+                if {_p} does not have {_amt} of {_item}:
+                    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cНедостаточно ресурсов! Для телепортации требуется %{_amt}% %{_itemName}%." to {_p}
+                    stop
+            
+    send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fИщем безопасное место в измерении %{_w}%..." to {_p}
+    
+    set {_attempts} to 0
+    set {_found} to false
+    
+    while {_attempts} < 15:
+        add 1 to {_attempts}
+        set {_x} to random number between -2000 and 2000
+        set {_z} to random number between -2000 and 2000
+        
+        # Nether height limits (avoid bedrock ceiling)
+        if {_w} is "world_nether":
+            set {_startY} to 110
+        else:
+            set {_startY} to 200
+            
+        set {_loc} to location at {_x}, {_startY}, {_z} in {_w}
+        
+        loop 180 times:
+            remove 1 from y-coordinate of {_loc}
+            if block at {_loc} is not air:
+                if block at {_loc} is not water:
+                    if block at {_loc} is not lava:
+                        if block above {_loc} is air:
+                            if block 2 blocks above {_loc} is air:
+                                set {_found} to true
+                                add 1 to y-coordinate of {_loc}
+                                exit loop
+        if {_found} is true:
+            exit loop
+            
+    if {_found} is true:
+        # Take cost items (bypass for OP and players with permission rtp.bypass.cost)
+        if {_amt} > 0:
+            if {_p} is not op:
+                if {_p} does not have permission "rtp.bypass.cost":
+                    remove {_amt} of {_item} from {_p}'s inventory
+                    
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fБезопасное место найдено! Телепортация через 3 секунды..." to {_p}
+        wait 3 seconds
+        
+        teleport {_p} to {_loc}
+        set {rtp.cooldown::%uuid of {_p}%} to now
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fТы был телепортирован в безопасное место!" to {_p}
+        play sound "entity.enderman.teleport" to {_p}
+    else:
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cНе удалось найти безопасное место, попробуй еще раз!" to {_p}
+
+command /rtp_default:
+    trigger:
+        performRTP(player, "world", air, 0, "")
+
+command /rtp_nether:
+    trigger:
+        performRTP(player, "world_nether", gold ingot, 16, "золотых слитков")
+
+command /rtp_end:
+    trigger:
+        performRTP(player, "world_the_end", end stone, 10, "эндерняка")
+
+command /rtp:
+    trigger:
+        set {_world} to name of player's world
+        if {_world} is "world":
+            make player execute command "/rtp_default"
+        else if {_world} is "world_nether":
+            make player execute command "/rtp_nether"
+        else if {_world} is "world_the_end":
+            make player execute command "/rtp_end"
+        else:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cВ этом мире случайная телепортация недоступна!" to player

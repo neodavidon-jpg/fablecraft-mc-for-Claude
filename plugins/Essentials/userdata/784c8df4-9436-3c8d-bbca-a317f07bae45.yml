@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1784884907853
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784885242007
+  login: 1784885233032
+money: '0'
+last-account-name: BlackBear4910
+logoutlocation:
+  world: 88b62b66-2e9e-424a-a5d6-a1eb46dfabc9
+  world-name: world
+  x: -145.5
+  y: 118.0
+  z: 237.5
+  yaw: -13.7943115234375
+  pitch: 65.14556121826172
+lastlocation:
+  world: 6e2fcbb0-0908-4bb7-ba9b-7b47c2cede57
+  world-name: world
+  x: 1522.7539176145647
+  y: 75.0
+  z: -442.33592929394524
+  yaw: -129.535400390625
+  pitch: 28.200218200683594

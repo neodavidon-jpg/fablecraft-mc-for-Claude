@@ -1,0 +1,39 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 192.168.31.163
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 1784885429530
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784885354141
+  login: 1784885237331
+money: '0'
+last-account-name: Eternal_Lunar
+lastlocation:
+  world: 88b62b66-2e9e-424a-a5d6-a1eb46dfabc9
+  world-name: world
+  x: -168.22837339281938
+  y: 129.40739540236495
+  z: 240.10207190509163
+  yaw: -77.3509521484375
+  pitch: 80.41459655761719
+logoutlocation:
+  world: 6e2fcbb0-0908-4bb7-ba9b-7b47c2cede57
+  world-name: world
+  x: 1351.5830626702316
+  y: 66.12818041553778
+  z: 1451.59210440958
+  yaw: -159.7599334716797
+  pitch: 32.592613220214844

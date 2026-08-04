@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1784824147211
+  login: 1784823862637
+money: '0'
+last-account-name: Navis
+logoutlocation:
+  world: 6e2fcbb0-0908-4bb7-ba9b-7b47c2cede57
+  world-name: world
+  x: -164.3937523127853
+  y: 72.0
+  z: 100.47652966516372
+  yaw: 161.2249755859375
+  pitch: 11.423290252685547

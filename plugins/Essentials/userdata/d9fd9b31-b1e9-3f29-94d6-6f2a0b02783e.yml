@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1783921979135
+  login: 1783921974511
+money: '0'
+last-account-name: FTtsoyu
+logoutlocation:
+  world: b1901530-2890-4e1b-b7bc-76eb8ae89c91
+  world-name: world
+  x: -149.5
+  y: 72.0
+  z: 232.5
+  yaw: 43.19999694824219
+  pitch: 9.900010108947754

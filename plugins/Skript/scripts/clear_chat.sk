@@ -1,0 +1,12 @@
+﻿# Система очистки чата для администрации
+
+command /clearchat:
+    aliases: ch, clh, cl, clear_chat
+    permission: op
+    permission message: &cУ вас нет прав для использования этой команды.
+    trigger:
+        loop 100 times:
+            broadcast ""
+        broadcast ""
+        broadcast "&e&l| &fЧат был очищен администратором &6%player%"
+        broadcast ""

@@ -1,0 +1,19 @@
+﻿command /day:
+    permission: skript.time
+    trigger:
+        set time to 6:00
+
+command /noon:
+    permission: skript.time
+    trigger:
+        set time to 12:00
+
+command /night:
+    permission: skript.time
+    trigger:
+        set time to 18:00
+
+command /midnight:
+    permission: skript.time
+    trigger:
+        set time to 0:00

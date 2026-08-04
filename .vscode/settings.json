@@ -1,0 +1,8 @@
+{
+    "java.project.referencedLibraries": [
+        "libraries/**/*.jar",
+        "versions/**/*.jar",
+        "server.jar"
+    ],
+    "java.compile.nullAnalysis.mode": "automatic"
+}

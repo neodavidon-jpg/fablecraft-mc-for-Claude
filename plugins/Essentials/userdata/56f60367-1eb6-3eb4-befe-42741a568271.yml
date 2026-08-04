@@ -1,0 +1,31 @@
+teleportenabled: true
+teleportauto: false
+godmode: false
+flymode: false
+muted: false
+jailed: false
+ip-address: 127.0.0.1
+afk: false
+socialspy: false
+npc: false
+powertoolsenabled: true
+accepting-pay: true
+baltop-exempt: false
+timestamps:
+  lastteleport: 0
+  lastheal: 0
+  mute: 0
+  jail: 0
+  onlinejail: 0
+  logout: 1785323605310
+  login: 1785323592461
+money: '0'
+last-account-name: Kami_Ray
+logoutlocation:
+  world: b6c8abb5-bacf-44a2-a3c2-01e5efe9c90a
+  world-name: world
+  x: -156.5
+  y: 116.0
+  z: 239.5
+  yaw: 12.05423355102539
+  pitch: 36.09671401977539

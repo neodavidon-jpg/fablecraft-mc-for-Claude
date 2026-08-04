@@ -1,0 +1,62 @@
+# ======================================================
+# PRIVATE MESSAGES SYSTEM (FABLECRAFT)
+# ======================================================
+
+command /msg <player> <text>:
+    aliases: tell, w, whisper, m
+    trigger:
+        if arg-1 is not set:
+            send "&cИспользование: /msg <игрок> <сообщение>" to player
+            stop
+        if arg-2 is not set:
+            send "&cИспользование: /msg <игрок> <сообщение>" to player
+            stop
+            
+        set {_target} to arg-1
+        if {_target} is not online:
+            send "&cИгрок не найден." to player
+            stop
+            
+        set {_msg} to arg-2
+        
+        # Получаем тег отправителя
+        set {_sender_tag} to ""
+        if {clan::player::%uuid of player%} is set:
+            set {_clan1} to {clan::player::%uuid of player%}
+            set {_st} to {clan::tag::%{_clan1}%}
+            if {_st} is set:
+                set {_sender_tag} to "&8[&e%{_st}%&8] "
+                
+        # Получаем тег получателя
+        set {_target_tag} to ""
+        if {clan::player::%uuid of {_target}%} is set:
+            set {_clan2} to {clan::player::%uuid of {_target}%}
+            set {_tt} to {clan::tag::%{_clan2}%}
+            if {_tt} is set:
+                set {_target_tag} to "&8[&e%{_tt}%&8] "
+                
+        # Формат: [КЛАН] Игрок -> [КЛАН] Игрок: сообщение
+        send "&8[&6ЛС&8] %{_sender_tag}%&f%player's display name% &7-> %{_target_tag}%&f%{_target}'s display name%&8: &e%{_msg}%" to player
+        send "&8[&6ЛС&8] %{_sender_tag}%&f%player's display name% &7-> %{_target_tag}%&f%{_target}'s display name%&8: &e%{_msg}%" to {_target}
+        
+        # Сохраняем для /reply
+        set {reply::%uuid of player%} to uuid of {_target}
+        set {reply::%uuid of {_target}%} to uuid of player
+
+command /reply <text>:
+    aliases: r, respond
+    trigger:
+        if arg-1 is not set:
+            send "&cИспользование: /reply <сообщение>" to player
+            stop
+            
+        if {reply::%uuid of player%} is not set:
+            send "&cВам некому отвечать." to player
+            stop
+            
+        set {_target} to {reply::%uuid of player%} parsed as offline player
+        if {_target} is not online:
+            send "&cИгрок не в сети." to player
+            stop
+            
+        execute player command "/msg %{_target}% %arg-1%"

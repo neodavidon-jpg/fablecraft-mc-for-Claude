@@ -1,0 +1,100 @@
+# ======================================================
+# REPORT SYSTEM (FABLECRAFT)
+# ======================================================
+
+command /report [<text>] [<text>]:
+    cooldown: 30 seconds
+    cooldown message: "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cПодождите перед следующей жалобой!"
+    trigger:
+        if arg-1 is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cИспользование: /report <ник> <причина>" to player
+            stop
+        if arg-2 is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cУкажите причину: /report %arg-1% <причина>" to player
+            stop
+            
+        # Prevent self-reports
+        if arg-1 is "%player%":
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cВы не можете пожаловаться на себя!" to player
+            stop
+            
+        # Save the report
+        add 1 to {report.counter}
+        set {_id} to {report.counter}
+        set {report.%{_id}%.target} to arg-1
+        set {report.%{_id}%.reason} to arg-2
+        set {report.%{_id}%.author} to "%player%"
+        set {report.%{_id}%.time} to now
+        set {report.%{_id}%.status} to "open"
+        
+        # Confirm to the reporter
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &aЖалоба #%{_id}% на игрока &e%arg-1% &aуспешно отправлена!" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Причина: &f%arg-2%" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Администрация рассмотрит вашу жалобу." to player
+        
+        # Notify online staff (OP players)
+        loop all players:
+            if loop-player is op:
+                send "" to loop-player
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &c⚠ Новая жалоба #%{_id}%" to loop-player
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7От: &f%player% &7→ На: &e%arg-1%" to loop-player
+                send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Причина: &f%arg-2%" to loop-player
+                send "" to loop-player
+                play sound "block.note_block.pling" to loop-player
+
+# ======================================================
+# /reports - View all open reports (Staff only)
+# ======================================================
+command /reports [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is "clear":
+            # Clear all reports
+            loop {report.counter} times:
+                delete {report.%loop-number%.target}
+                delete {report.%loop-number%.reason}
+                delete {report.%loop-number%.author}
+                delete {report.%loop-number%.time}
+                delete {report.%loop-number%.status}
+            set {report.counter} to 0
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &aВсе жалобы очищены!" to player
+            stop
+            
+        # Show open reports
+        if {report.counter} is not set:
+            set {report.counter} to 0
+        if {report.counter} is 0:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Открытых жалоб нет." to player
+            stop
+            
+        set {_found} to false
+        send "" to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &e═══ Открытые жалобы ═══" to player
+        loop {report.counter} times:
+            if {report.%loop-number%.status} is "open":
+                set {_found} to true
+                send "&7#%loop-number% &f%{report.%loop-number%.author}% &7→ &e%{report.%loop-number%.target}%" to player
+                send "&7   Причина: &f%{report.%loop-number%.reason}%" to player
+        if {_found} is false:
+            send "&7Все жалобы закрыты." to player
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Используйте &f/rclose <номер> &7чтобы закрыть жалобу." to player
+        send "" to player
+
+# ======================================================
+# /rclose <id> - Close a report (Staff only)
+# ======================================================
+command /rclose [<integer>]:
+    permission: op
+    trigger:
+        if arg-1 is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cИспользование: /rclose <номер жалобы>" to player
+            stop
+        if {report.%arg-1%.target} is not set:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cЖалоба #%arg-1% не найдена!" to player
+            stop
+        if {report.%arg-1%.status} is "closed":
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Жалоба #%arg-1% уже закрыта." to player
+            stop
+            
+        set {report.%arg-1%.status} to "closed"
+        send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &aЖалоба #%arg-1% на игрока &e%{report.%arg-1%.target}% &aзакрыта!" to player

@@ -1,0 +1,15 @@
+void_shard:
+  type: SHAPED
+  result:
+    item: echo_shard
+    amount: 1
+    name: "&5&lОсколок Пустоты"
+    lore:
+      - "&7Магический артефакт из глубин..."
+  pattern:
+    - AAA
+    - AEA
+    - AAA
+  ingredients:
+    A: diamond
+    E: echo_shard

@@ -1,0 +1,19 @@
+# ======================================================
+# CHAT LINK HANDLER (FABLECRAFT)
+# ======================================================
+
+on chat:
+    if message contains "http://" or "https://" or "www.":
+        cancel event
+        set {_json} to "[{""text"":""%player%: "",""color"":""white""}"
+        set {_words::*} to message split at " "
+        loop {_words::*}:
+            if loop-value contains "http://" or "https://" or "www.":
+                set {_url} to loop-value
+                if {_url} does not contain "http":
+                    set {_url} to "https://%{_url}%"
+                set {_json} to "%{_json}%,{""text"":"" %loop-value%"",""color"":""aqua"",""clickEvent"":{""action"":""open_url"",""value"":""%{_url}%""}}"
+            else:
+                set {_json} to "%{_json}%,{""text"":"" %loop-value%""}"
+        set {_json} to "%{_json}%]"
+        execute console command "tellraw @a %{_json}%"

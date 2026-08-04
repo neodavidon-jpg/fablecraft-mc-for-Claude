@@ -1,0 +1,6 @@
+﻿on death of player:
+    set {_loc} to location of victim
+    set {_x} to floor(x-coord of {_loc})
+    set {_y} to floor(y-coord of {_loc})
+    set {_z} to floor(z-coord of {_loc})
+    send "&c&l☠ &fВы умерли на координатах: &eX: %{_x}% Y: %{_y}% Z: %{_z}%" to victim

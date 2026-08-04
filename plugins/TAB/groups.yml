@@ -1,0 +1,18 @@
+Player:
+  tabprefix: ""
+  tagprefix: ""
+
+VIP:
+  tabprefix: "<gradient:#15803d:#22c55e:#86efac>&lVIP</gradient> &8| &f"
+  tagprefix: "<gradient:#15803d:#22c55e:#86efac>&lVIP</gradient> &8| &f"
+
+ # default settings for all groups, all groups will take properties from this section unless player's primary group overrides a specific setting
+_DEFAULT_:
+  tabprefix: "%vault-prefix%"
+  tagprefix: "%vault-prefix%"
+  customtabname: "%player%"
+  tabsuffix: " &8| &7%ping%ms"
+  tagsuffix: ""
+  # Unicode Small Caps is not natively supported for all player names, but we can style the group.
+  # For the names themselves, we must rely on default display or specific skript manipulation, 
+  # but here we set up the tablist formatting properly.

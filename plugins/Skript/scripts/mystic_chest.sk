@@ -1,0 +1,63 @@
+# ======================================================
+# MYSTIC CHEST EVENT (FableCraft)
+# ======================================================
+
+# Запуск события
+command /startmystic:
+    permission: fablecraft.admin
+    trigger:
+        set {_loc} to location at random integer between -500 and 500, 70, random integer between -500 and 500 in "world"
+        set {mystic.loc} to {_loc}
+        set {mystic.active} to true
+        
+        # Платформа
+        set {_x} to x-coord of {_loc}
+        set {_y} to y-coord of {_loc}
+        set {_z} to z-coord of {_loc}
+        execute console command "fill %{_x} - 1% %{_y} - 1% %{_z} - 1% %{_x} + 1% %{_y} - 1% %{_z} + 1% minecraft:stone_bricks"
+        execute console command "setblock %{_x}% %{_y}% %{_z}% minecraft:chest"
+        
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fМистический сундук появился в мире!"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Координаты: &eX:%{_x}% Y:%{_y}% Z:%{_z}%"
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &7Ищи его, у тебя есть 2 минуты!"
+        broadcast ""
+        
+        set {_time} to 120
+        loop 120 times:
+            if {mystic.active} is false:
+                stop
+            # Исправленный синтаксис частиц через консоль
+            execute console command "particle flame %{_x}% %{_y} + 0.5% %{_z}% 0.5 0.5 0.5 0.05 10"
+            
+            # Лут
+            set {_inv} to inventory of block at {mystic.loc}
+            clear {_inv}
+            # Исправленный синтаксис выбора из списка
+            set {_item} to random element of (3 of iron ingot, 3 of coal, 1 of golden apple, 5 of bread, 2 of iron nugget)
+            set slot random integer between 0 and 26 of {_inv} to {_item}
+            
+            remove 1 from {_time}
+            wait 1 second
+            
+        broadcast ""
+        broadcast "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fСундук исчез!"
+        broadcast ""
+        execute console command "setblock %{_x}% %{_y}% %{_z}% minecraft:air"
+        execute console command "fill %{_x} - 1% %{_y} - 1% %{_z} - 1% %{_x} + 1% %{_y} - 1% %{_z} + 1% minecraft:air"
+        set {mystic.active} to false
+
+# Удаление события
+command /deletemystic:
+    permission: fablecraft.admin
+    trigger:
+        if {mystic.active} is true:
+            set {mystic.active} to false
+            set {_x} to x-coord of {mystic.loc}
+            set {_y} to y-coord of {mystic.loc}
+            set {_z} to z-coord of {mystic.loc}
+            execute console command "setblock %{_x}% %{_y}% %{_z}% minecraft:air"
+            execute console command "fill %{_x} - 1% %{_y} - 1% %{_z} - 1% %{_x} + 1% %{_y} - 1% %{_z} + 1% minecraft:air"
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &fСобытие завершено." to player
+        else:
+            send "<gradient:#f97316:#dc2626:#facc15>&lFableCraft</gradient> &7| &cСобытие не активно." to player

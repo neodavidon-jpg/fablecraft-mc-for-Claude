@@ -1,0 +1,61 @@
+# ======================================================
+# DONATION RANKS SETUP (FABLECRAFT)
+# Иерархия весов:
+#   default/player = 10
+#   vip            = 30
+#   supporter      = 50
+#   media          = 60
+#   helper         = 95  (staff, наследует s.moder)
+# ======================================================
+
+on load:
+    # ==================================================
+    # 1. VIP — 2 сетхома, ничего более
+    # ==================================================
+    execute console command "lp creategroup vip"
+    execute console command "lp group vip setweight 30"
+    execute console command "lp group vip meta setprefix ""<gradient:#15803d:#22c55e:#86efac>&lᴠɪᴘ</gradient> &8| &f"""
+    execute console command "lp group vip permission clear"
+    execute console command "lp group vip parent add player"
+    
+    # Только 2 сетхома (SetHome plugin + EssentialsX)
+    execute console command "lp group vip permission set essentials.sethome.multiple true"
+    execute console command "lp group vip permission set essentials.sethome.multiple.vip true"
+    execute console command "lp group vip permission set homeplugin.limit.vip true"
+    
+    # ==================================================
+    # 2. SUPPORTER — 3 сетхома + /heal
+    # ==================================================
+    execute console command "lp creategroup supporter"
+    execute console command "lp group supporter setweight 50"
+    execute console command "lp group supporter meta setprefix ""<gradient:#15803d:#22c55e>&lsᴜᴘᴘᴏʀᴛᴇʀ</gradient> &8| &f"""
+    execute console command "lp group supporter permission clear"
+    execute console command "lp group supporter parent add player"
+    
+    # 3 сетхома
+    execute console command "lp group supporter permission set essentials.sethome.multiple true"
+    execute console command "lp group supporter permission set essentials.sethome.multiple.supporter true"
+    execute console command "lp group supporter permission set homeplugin.limit.supporter true"
+    
+    # /heal (лечение самого себя)
+    execute console command "lp group supporter permission set essentials.heal true"
+    execute console command "lp group supporter permission set essentials.heal.others false"
+    
+    # ==================================================
+    # 3. MEDIA — /fly + 3 сетхома (реклама сервера)
+    # ==================================================
+    execute console command "lp creategroup media"
+    execute console command "lp group media setweight 60"
+    execute console command "lp group media meta setprefix ""<gradient:#FF0000:#FFFFFF>&lᴍᴇᴅɪᴀ</gradient> &8| &f"""
+    execute console command "lp group media permission clear"
+    execute console command "lp group media parent add player"
+    
+    # Полёт
+    execute console command "lp group media permission set essentials.fly true"
+    
+    # 3 сетхома
+    execute console command "lp group media permission set essentials.sethome.multiple true"
+    execute console command "lp group media permission set essentials.sethome.multiple.media true"
+    execute console command "lp group media permission set homeplugin.limit.media true"
+    
+    send "[FableCraft] Donation ranks successfully configured! VIP(2 homes), SUPPORTER(3 homes+heal), MEDIA(fly+3 homes)" to console
