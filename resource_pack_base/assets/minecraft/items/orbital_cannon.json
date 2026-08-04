@@ -1,0 +1,6 @@
+{
+    "model": {
+        "type": "minecraft:item/handheld",
+        "model": "minecraft:item/orbital_cannon"
+    }
+}
