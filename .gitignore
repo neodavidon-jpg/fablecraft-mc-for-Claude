@@ -1,0 +1,10 @@
+server.jar
+cache/
+plugins/FableConnector_Source/gradle.zip
+plugins/FableConnector_Source/gradle-8.7/
+*.jar
+logs/
+world/
+world_nether/
+world_the_end/
+custom_world/
